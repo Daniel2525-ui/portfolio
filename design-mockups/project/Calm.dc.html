@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BuildWise — Chaos to Calm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF0F1}
+a{color:#111214}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92)}}
+@keyframes calm{from{opacity:0;transform:translate(24px,18px) rotate(0deg)}}
+@keyframes dim{to{opacity:.55;filter:saturate(.6)}}
+.w{display:inline-block;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.reveal{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.msg{animation:pop .45s cubic-bezier(.2,.7,.2,1) both}
+.chaos{animation:dim .8s ease 3.1s both}
+.calm{animation:calm .9s cubic-bezier(.2,.7,.2,1) 3s both}
+.row{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.cta{transition:transform .2s ease,background .2s ease}
+.cta:hover{transform:translateY(-2px);background:#8A3410}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #EEF0F1; color: #111214; font-family: Figtree, system-ui, sans-serif; min-height: 100vh; display: flex">
+
+<aside style="flex: 0 0 400px; background: #17140F; color: #E6DDD0; padding: 64px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<img src="/_blob/1100f7ed8089a2b06b9b50bbb2c36b71" alt="Photo of Erle Daniel Sudario" style="width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid #2A251D; background: #2A251D">
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #F3A06C">BuildWise <span style="font-weight: 600; color: #BDB3A4">· Built on the Rock</span></p>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF">Erle Daniel Sudario</h1>
+<p style="margin: 0; font-size: 18px; font-weight: 500">Software for small businesses</p>
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; color: #BDB3A4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3A06C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Cabadbaran City, Philippines</p>
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; display: inline-block"></span>Available for new projects</p>
+</div>
+<nav aria-label="Sections" style="display: flex; flex-direction: column; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="#about" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 8px 0; color: #FFFFFF"><span style="width: 48px; height: 2px; background: #F3A06C; display: inline-block"></span>About</a>
+<a href="#solutions" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 8px 0; color: #BDB3A4"><span style="width: 24px; height: 1px; background: #5A5146; display: inline-block"></span>Solutions</a>
+<a href="#work" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 8px 0; color: #BDB3A4"><span style="width: 24px; height: 1px; background: #5A5146; display: inline-block"></span>Work</a>
+<a href="#process" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 8px 0; color: #BDB3A4"><span style="width: 24px; height: 1px; background: #5A5146; display: inline-block"></span>Process</a>
+<a href="#contact" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 8px 0; color: #BDB3A4"><span style="width: 24px; height: 1px; background: #5A5146; display: inline-block"></span>Contact</a>
+</nav>
+</aside>
+
+<main style="flex: 1 1 auto; min-width: 0; padding: 88px 64px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px; max-width: 1040px">
+
+<section id="about" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 58px; line-height: 1.02; font-weight: 800; letter-spacing: -0.035em"><span class="w" style="animation-delay: 0.05s">Software</span> <span class="w" style="animation-delay: 0.15s">that</span> <span class="w" style="animation-delay: 0.25s">gives</span> <span class="w" style="animation-delay: 0.35s">you</span> <span class="w" style="animation-delay: 0.5s; color: {{accent}}">your</span> <span class="w" style="animation-delay: 0.6s; color: {{accent}}">time</span> <span class="w" style="animation-delay: 0.7s; color: {{accent}}">back.</span></h2>
+<p class="reveal" style="margin: 0; font-size: 18px; line-height: 1.7; color: #3F4147; animation-delay: 0.9s">I replace manual, message-by-message work with a website customers enjoy and simple tools your team runs the day from. You deal with one person, from the first talk to launch and after.</p>
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; animation-delay: 1.05s">
+<a href="#contact" class="cta" style="text-decoration: none; background: {{accent}}; color: #FFFFFF; font-weight: 700; padding: 14px 22px; border-radius: 12px">Tell me what slows you down</a>
+<a href="#work" style="font-weight: 700; padding: 14px 6px">See my work ↓</a>
+</div>
+</div>
+
+<div style="position: relative; height: 440px" role="img" aria-label="A messy chat full of customer questions and payment screenshots becomes one organized screen with open dates, confirmed payments and an empty inbox.">
+<div class="chaos" style="position: absolute; left: 0; top: 0; width: 290px; background: #FFFFFF; border: 1px solid #DCE0E3; border-radius: 20px; padding: 14px; transform: rotate(-4deg); box-shadow: 0 24px 50px -30px rgba(20,30,40,0.4); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 8px; border-bottom: 1px solid #EEF0F1"><span style="font-size: 13px; font-weight: 700">Messages</span><span style="background: #DC2626; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px">27 unread</span></div>
+<span class="msg" style="align-self: flex-start; max-width: 85%; background: #EEF0F1; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 13px; animation-delay: 0.6s">Is Dec 12 still available?</span>
+<span class="msg" style="align-self: flex-start; max-width: 85%; background: #EEF0F1; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 13px; animation-delay: 1s">Sent na po payment 📷</span>
+<span class="msg" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: #EEF0F1; border-radius: 14px 14px 14px 4px; padding: 6px; font-size: 12px; color: #55585F; animation-delay: 1.4s"><span style="width: 44px; height: 34px; border-radius: 8px; background: linear-gradient(135deg,#CDD2D6,#B9C0C6); display: inline-block"></span>IMG_2041.jpg</span>
+<span class="msg" style="align-self: flex-start; max-width: 85%; background: #EEF0F1; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 13px; animation-delay: 1.8s">How much for 30 pax?</span>
+<span class="msg" style="align-self: flex-start; max-width: 85%; background: #EEF0F1; border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 13px; animation-delay: 2.2s">Hello?? still open po?</span>
+</div>
+
+<div class="calm" style="position: absolute; right: 0; bottom: 0; width: 300px; background: #17140F; color: #E6DDD0; border-radius: 22px; padding: 18px; transform: rotate(2deg); box-shadow: 0 30px 60px -28px rgba(20,20,20,0.6); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Today</span><span style="background: #14532D; color: #86EFAC; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px">Inbox clear ✓</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px">
+<span class="row" style="height: 26px; border-radius: 6px; background: #2A251D; animation-delay: 3.4s"></span><span class="row" style="height: 26px; border-radius: 6px; background: {{accent}}; animation-delay: 3.45s"></span><span class="row" style="height: 26px; border-radius: 6px; background: #2A251D; animation-delay: 3.5s"></span><span class="row" style="height: 26px; border-radius: 6px; background: #2A251D; animation-delay: 3.55s"></span><span class="row" style="height: 26px; border-radius: 6px; background: {{accent}}; animation-delay: 3.6s"></span><span class="row" style="height: 26px; border-radius: 6px; background: {{accent}}; animation-delay: 3.65s"></span><span class="row" style="height: 26px; border-radius: 6px; background: #2A251D; animation-delay: 3.7s"></span>
+</div>
+<div style="background: #FFFFFF; color: #111214; border-radius: 14px; padding: 4px 14px">
+<div class="row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEF0F1; font-size: 13px; animation-delay: 3.8s"><span style="font-weight: 600">Dec 12 · Santos family</span><span style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid</span></div>
+<div class="row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEF0F1; font-size: 13px; animation-delay: 4s"><span style="font-weight: 600">Dec 14 · Event, 30 pax</span><span style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid</span></div>
+<div class="row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px; animation-delay: 4.2s"><span style="font-weight: 600">Dec 20 · R. Cruz</span><span style="background: #FCEBE2; color: #8A3410; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Checking</span></div>
+</div>
+</div>
+
+<span class="calm" aria-hidden="true" style="position: absolute; left: 196px; top: 236px; width: 52px; height: 52px; border-radius: 50%; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; box-shadow: 0 10px 20px -10px rgba(20,20,20,0.45); animation-delay: 2.7s">→</span>
+</div>
+</section>
+
+<section class="reveal" style="display: flex; flex-direction: column; gap: 18px; animation-delay: 1.3s; border-top: 1px solid #DCE0E3; padding-top: 32px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6A6D74">My software already runs at</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: center">
+<li style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 12px; background: #2A251D; color: #E9C46A; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 22px; font-style: italic">D</span><span style="font-family: Georgia, serif; font-size: 17px; line-height: 1.15">Domicilio de<br>Villanueva</span></li>
+<li style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#FEF3C7"></rect><path d="M17 37c-3-6-1-13 4-15" fill="none" stroke="#65A30D" stroke-width="3" stroke-linecap="round"></path><path d="M31 37c3-6 1-13-4-15" fill="none" stroke="#65A30D" stroke-width="3" stroke-linecap="round"></path><ellipse cx="24" cy="22" rx="6.5" ry="12" fill="#F59E0B"></ellipse><g fill="#FDE68A"><circle cx="21.5" cy="15" r="1.4"></circle><circle cx="26.5" cy="15" r="1.4"></circle><circle cx="21.5" cy="20" r="1.4"></circle><circle cx="26.5" cy="20" r="1.4"></circle><circle cx="21.5" cy="25" r="1.4"></circle><circle cx="26.5" cy="25" r="1.4"></circle><circle cx="24" cy="30" r="1.4"></circle></g></svg><span style="font-weight: 800; font-size: 17px; line-height: 1.15">Sweet<br>Niblets</span></li>
+<li style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#DBEAFE"></rect><path d="M24 16c-3-2.5-7-3-11-2.5v18c4-.5 8 0 11 2.5 3-2.5 7-3 11-2.5v-18c-4-.5-8 0-11 2.5z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"></path><path d="M24 16v18" stroke="#1D4ED8" stroke-width="2.2"></path></svg><span style="font-weight: 700; font-size: 16px; line-height: 1.15">Campus<br>Bookstore</span></li>
+<li style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#EDE9FE"></rect><g fill="none" stroke="#6D28D9" stroke-width="2.2"><rect x="12" y="12" width="9" height="9" rx="1.5"></rect><rect x="27" y="12" width="9" height="9" rx="1.5"></rect><rect x="12" y="27" width="9" height="9" rx="1.5"></rect></g><circle cx="32" cy="32" r="7" fill="#6D28D9"></circle><path d="M28.8 32.2l2.2 2.2 4-4.4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-weight: 800; font-size: 16px; letter-spacing: 0.02em; line-height: 1.15">CITEC<br>UDays</span></li>
+</ul>
+<p style="margin: 0; font-size: 13px; color: #6A6D74">Domicilio is shown as text only until the owner OKs using their logo.</p>
+</section>
+
+<section id="solutions" style="display: flex; flex-direction: column; gap: 8px; border-top: 1px dashed #B9C0C6; padding-top: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em">Problems I solve</h2>
+<p style="margin: 0; font-size: 17px; color: #3F4147">The rest of the page stays as it is now…</p>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2410C","options":["#C2410C","#0F766E","#2541E6","#7C3AED"]},"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C2410C' };
+}
+}
+</script>
+</body>
+</html>

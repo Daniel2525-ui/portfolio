@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), sans-serif;
+  --color-ink: #111214;
+  --color-body: #3f4147;
+  --color-muted: #55585f;
+  --color-subtle: #6a6d74;
+  --color-line: #b5b7bc;
+  --color-card: #ffffff;
+  --color-page: #eef0f1;
+  --color-page-deep: #e6e9eb;
+  --color-edge: #dce0e3;
+  --color-strata: #cdd2d6;
+  --color-rock: #17140f;
+  --color-rock-raised: #2a251d;
+  --color-rock-text: #e6ddd0;
+  --color-rock-muted: #bdb3a4;
+  --color-rock-accent: #f3a06c;
+  --color-accent: #c2410c;
+  --color-accent-ink: #b9400f;
+  --color-accent-deep: #8a3410;
+  --color-accent-soft: #fcebe2;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Motion. Everything runs once and is skipped for visitors who turn motion off. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    display: inline-block;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .intro {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+  }
+
+  .fade-in {
+    animation: rise 0.4s ease-out both;
+  }
+
+  .glide {
+    animation: glide 4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .float {
+    animation: float 2s ease-in-out 0.8s 2 alternate;
+  }
+
+  .lift {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 28px 50px -26px rgb(20 30 40 / 0.35);
+  }
+
+  /* Sections rise in as they scroll into view, in browsers that support scroll-driven animation. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* Hero "chaos → calm": messages are typed in, the chat dims, the organized screen settles in front.
+   Delays (and the typing durations) are set inline by app/chaos-to-calm.tsx. With motion reduced, only the finished picture shows. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+
+@keyframes dim {
+  to {
+    opacity: 0.55;
+    filter: saturate(0.6);
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    translate: 24px 18px;
+  }
+}
+
+/* The "typing…" dots show for the first part of a bubble's life, then give way to the text. */
+@keyframes typing {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dot-bounce {
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.5;
+  }
+}
+
+/* Reveals the text left to right in one step per character, like it is being typed. */
+@keyframes type-out {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bump {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: scale(1.2);
+  }
+}
+
+.dots {
+  opacity: 0;
+}
+
+.chaos {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .msg {
+    animation: pop-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .dots {
+    animation: typing 0.25s both;
+  }
+
+  .dot {
+    animation: dot-bounce 0.25s ease-in-out both;
+  }
+
+  .typed {
+    animation: type-out 0.3s steps(var(--chars), end) both;
+  }
+
+  .bump {
+    animation-name: bump;
+    animation-timing-function: ease-out;
+    animation-iteration-count: 5; /* once per message; duration is set inline to the message gap */
+  }
+
+  .chaos {
+    opacity: 1;
+    filter: none;
+    animation: dim 0.75s ease both;
+  }
+
+  .calm {
+    animation: settle-in 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .settle {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .tag {
+    animation: pop-in 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+}

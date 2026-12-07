@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BuildWise — Split Sidebar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#111214}a:hover{color:#B9400F}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #111214; font-family: Figtree, system-ui, sans-serif; min-height: 100vh">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 64px">
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #B9400F">BuildWise</p>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Erle Daniel Sudario</h1>
+<p style="margin: 0; font-size: 19px; font-weight: 500; color: #3F4147">Software for small businesses</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #55585F; max-width: 320px">I turn ideas and messy workflows into web software that people actually use.</p>
+</div>
+<nav aria-label="Sections" style="display: flex; flex-direction: column; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">
+<a href="#about" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 12px 0; color: #111214"><span style="width: 48px; height: 2px; background: {{accent}}; display: inline-block"></span>About</a>
+<a href="#work" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 12px 0; color: #6A6D74"><span style="width: 24px; height: 1px; background: #B5B7BC; display: inline-block"></span>Work</a>
+<a href="#stack" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 12px 0; color: #6A6D74"><span style="width: 24px; height: 1px; background: #B5B7BC; display: inline-block"></span>Process</a>
+<a href="#contact" style="display: flex; align-items: center; gap: 14px; text-decoration: none; padding: 12px 0; color: #6A6D74"><span style="width: 24px; height: 1px; background: #B5B7BC; display: inline-block"></span>Contact</a>
+</nav>
+<div style="display: flex; gap: 8px">
+<a href="https://github.com/Daniel2525-ui" style="font-size: 15px; font-weight: 600; padding: 10px 0">GitHub ↗</a>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 72px">
+
+<section id="about" style="display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 1.75; color: #3F4147">
+<p style="margin: 0">BuildWise is my studio in Cabadbaran City, Philippines. I work directly with business owners to replace manual, message-by-message work with a website your customers enjoy and simple tools your team runs the day from.</p>
+<p style="margin: 0">You deal with one person from the first conversation to launch, and I stay on afterwards to help as your business grows.</p>
+</section>
+
+<section id="work" style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6A6D74">Client work</h2>
+<a href="https://pickleball-booking-system-seven.vercel.app" style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; border-radius: 12px; background: #F6F6F4">
+<img src="/_blob/da19992eeb1901873788c9fddcbc6e21" alt="Crosshair Dinkers home page" style="flex: 0 0 200px; width: 200px; height: 130px; object-fit: cover; border-radius: 8px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Crosshair Dinkers ↗</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #55585F">Pickleball venue, Butuan City. Customers check availability and pay online any time; the owner tracks revenue, schedules and customers in one dashboard.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600; color: #8A3410">
+<span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Online payments</span><span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Owner dashboard</span><span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Works on phones</span><span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Customer history</span>
+</div>
+</div>
+</a>
+<a href="https://domicilio-booking-system.vercel.app" style="text-decoration: none; display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; border-radius: 12px; background: #F6F6F4">
+<img src="/_blob/5fc64edde1a2c42822cac3471e09582a" alt="Domicilio de Villanueva home page" style="flex: 0 0 200px; width: 200px; height: 130px; object-fit: cover; object-position: top; border-radius: 8px">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Domicilio de Villanueva ↗</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #55585F">Heritage guesthouse and event venue, Cabadbaran City. Guests find open dates and send payment online; staff handle every request, payment and report from one inbox.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600; color: #8A3410">
+<span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Availability calendar</span><span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Payment upload</span><span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Staff inbox</span><span style="background: #FCEBE2; padding: 5px 10px; border-radius: 999px">Monthly reports</span>
+</div>
+</div>
+</a>
+</section>
+
+<section id="stack" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6A6D74">How it works</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; font-size: 15px; line-height: 1.7; color: #3F4147">
+<div><strong style="color: #111214">1. Talk</strong><br>We go through how your business runs and what slows you down.</div>
+<div><strong style="color: #111214">2. Build</strong><br>You see a working version early and shape it with me.</div>
+<div><strong style="color: #111214">3. Launch</strong><br>It goes live, your team is shown how to use it, and I stay on for support.</div>
+</div>
+</section>
+
+<section id="contact" style="display: flex; flex-direction: column; gap: 16px; padding: 40px; border-radius: 16px; background: #111214; color: #FFFFFF">
+<h2 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.02em">Ready to spend less time on busywork?</h2>
+<p style="margin: 0; font-size: 16px; color: #C9CBD0">Tell me how your business runs today, and I’ll suggest where to start.</p>
+<a href="mailto:[YOUR EMAIL]" style="align-self: flex-start; text-decoration: none; background: {{accent}}; color: #FFFFFF; font-weight: 700; padding: 14px 24px; border-radius: 10px">[YOUR EMAIL]</a>
+</section>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C2410C","options":["#C2410C","#2541E6","#0F766E","#7C3AED"]},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C2410C' };
+}
+}
+</script>
+</body>
+</html>

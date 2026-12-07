@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-mockups/project/Agency.dc.html"
+        ],
+        "createdAt": "2026-12-07T07:07:36.243Z",
+        "reason": "Claude triage: FAQ accordion uses hairline top/bottom dividers only, not a bordered box; flush-left text is the intended pattern"
+      }
+    ]
+  }
+}
