@@ -22,6 +22,13 @@
   --color-accent-ink: #b9400f;
   --color-accent-deep: #8a3410;
   --color-accent-soft: #fcebe2;
+  --color-grain: #b9c0c6;
+  --color-alert: #dc2626;
+  --color-ok: #166534;
+  --color-ok-soft: #dcfce7;
+  --color-ok-deep: #14532d;
+  --color-ok-bright: #86efac;
+  --color-live: #4ade80;
 }
 
 html {
@@ -43,6 +50,28 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* On the orange contact banner an orange ring would vanish; use white there. */
+.on-accent :focus-visible {
+  outline-color: #ffffff;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+}
+
+/* Even line breaks: no one-word last lines in paragraphs, balanced headings. */
+p,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* Motion. Everything runs once and is skipped for visitors who turn motion off. */
@@ -125,8 +154,8 @@ body {
 
 @keyframes dim {
   to {
-    opacity: 0.55;
-    filter: saturate(0.6);
+    opacity: 0.8;
+    filter: saturate(0.7);
   }
 }
 
@@ -176,13 +205,58 @@ body {
   }
 }
 
-.dots {
+/* "New message" pop-up: appears, lingers, then drifts up and away. */
+@keyframes note {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* The arrow leans toward the organized screen and back, like it is pointing. */
+@keyframes nudge {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translate(var(--nudge-x, 9px), var(--nudge-y, 0px)) scale(1.06);
+  }
+}
+
+/* A booking row lights up when its payment lands. */
+@keyframes row-flash {
+  from {
+    background: var(--color-accent-soft);
+  }
+}
+
+/* Ticker line slides up into place; each new line covers the one before. */
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+.dots,
+.note {
   opacity: 0;
 }
 
 .chaos {
-  opacity: 0.55;
-  filter: saturate(0.6);
+  opacity: 0.8;
+  filter: saturate(0.7);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -205,7 +279,7 @@ body {
   .bump {
     animation-name: bump;
     animation-timing-function: ease-out;
-    animation-iteration-count: 5; /* once per message; duration is set inline to the message gap */
+    animation-fill-mode: backwards; /* one bump per message; names and delays are set inline */
   }
 
   .chaos {
@@ -223,6 +297,28 @@ body {
   }
 
   .tag {
-    animation: pop-in 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation: pop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; /* ease-out-quint */
   }
+
+  .note {
+    animation: note 1.6s ease-out both;
+  }
+
+  .tick {
+    animation: tick-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .row-flash {
+    animation: row-flash 1.4s ease-out both;
+  }
+
+  .nudge {
+    animation: nudge 1.6s ease-in-out infinite;
+  }
+}
+
+/* Visitor pressed "Pause animation": freeze everything inside. */
+.motion-paused,
+.motion-paused * {
+  animation-play-state: paused !important;
 }

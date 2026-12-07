@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BuildWise — Today card, made alive</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF0F1}
+/* One 7s loop: Joy's payment lands at ~40%, the tag flips, the total counts up, the ticker changes. */
+@keyframes before{0%,38%{opacity:1}42%,100%{opacity:0}}
+@keyframes after{0%,40%{opacity:0;transform:scale(.7)}46%{opacity:1;transform:scale(1.15)}52%,100%{opacity:1;transform:none}}
+@keyframes flash{0%,40%{background:#FFFFFF}46%{background:#FCEBE2}70%,100%{background:#FFFFFF}}
+@keyframes plus{0%,40%{opacity:0;transform:translateY(6px)}46%,70%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes tickOld{0%,40%{transform:none;opacity:1}46%,100%{transform:translateY(-100%);opacity:0}}
+@keyframes tickNew{0%,40%{transform:translateY(100%);opacity:0}46%,100%{transform:none;opacity:1}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 2px #F3A06C}50%{box-shadow:0 0 0 4px rgba(243,160,108,.35)}}
+.before{animation:before 7s infinite}
+.after{animation:after 7s infinite}
+.flash{animation:flash 7s infinite}
+.plus{animation:plus 7s infinite}
+.tickOld{animation:tickOld 7s infinite}
+.tickNew{animation:tickNew 7s infinite}
+.ring{animation:ring 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.before,.tickOld{opacity:0;animation:none}.after,.tickNew{opacity:1;transform:none;animation:none}.flash,.plus,.ring{animation:none}.ring{box-shadow:0 0 0 2px #F3A06C}}
+</style>
+</helmet>
+<div style="background: #EEF0F1; color: #111214; font-family: Figtree, system-ui, sans-serif; padding: 64px 72px; box-sizing: border-box; min-height: 100vh; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -0.03em">The Today card, doing the work</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F4147">Same size and place in the hero. It now reads as a real calendar, uses the same customers as the chat, and shows one payment landing each loop. Watch Joy's row on the right.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 300px 380px minmax(0, 1fr); gap: 56px; align-items: start">
+
+<!-- NOW -->
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6A6D74">Now</p>
+<div style="width: 300px; background: #17140F; color: #E6DDD0; border-radius: 22px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 60px -28px rgba(20,20,20,0.6)">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Today</span><span style="background: #14532D; color: #86EFAC; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px">Inbox clear ✓</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px">
+<span style="height: 26px; border-radius: 6px; background: #2A251D"></span><span style="height: 26px; border-radius: 6px; background: #C2410C"></span><span style="height: 26px; border-radius: 6px; background: #2A251D"></span><span style="height: 26px; border-radius: 6px; background: #2A251D"></span><span style="height: 26px; border-radius: 6px; background: #C2410C"></span><span style="height: 26px; border-radius: 6px; background: #C2410C"></span><span style="height: 26px; border-radius: 6px; background: #2A251D"></span>
+</div>
+<div style="background: #FFFFFF; color: #111214; border-radius: 14px; padding: 4px 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEF0F1; font-size: 13px"><span style="font-weight: 600">Dec 12 · Santos family</span><span style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #EEF0F1; font-size: 13px"><span style="font-weight: 600">Dec 14 · Event, 30 pax</span><span style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 13px"><span style="font-weight: 600">Dec 20 · R. Cruz</span><span style="background: #FCEBE2; color: #8A3410; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Checking</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #BDB3A4">Handled automatically</span><span style="background: #2A251D; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: #FFFFFF"><span style="color: #86EFAC">✓</span> Replied with today's hours</span></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #55585F">A finished list: nothing on it moves or connects to the chat.</p>
+</div>
+
+<!-- PROPOSED -->
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9400F">Proposed</p>
+<div style="width: 300px; background: #17140F; color: #E6DDD0; border-radius: 22px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 60px -28px rgba(20,20,20,0.6); transform: scale(1.18); transform-origin: top left; margin-bottom: 120px">
+
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Today <span style="font-weight: 600; color: #BDB3A4">· Mon, Dec 8</span></span><span style="background: #14532D; color: #86EFAC; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px">Inbox clear ✓</span></div>
+
+<!-- 3 · money -->
+<div style="display: flex; align-items: baseline; gap: 8px; position: relative">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.02em; position: relative; display: inline-block; min-width: 108px"><span class="before" style="position: absolute; left: 0">₱14,000</span><span class="after" style="display: inline-block; transform-origin: left">₱18,500</span></span>
+<span style="font-size: 12px; color: #BDB3A4">collected this week</span>
+<span class="plus" style="position: absolute; right: 0; top: 4px; font-size: 12px; font-weight: 800; color: #86EFAC">+₱4,500</span>
+</div>
+
+<!-- 1 · real calendar -->
+<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center">
+<span style="font-size: 11px; font-weight: 700; color: #BDB3A4">M</span><span style="font-size: 11px; font-weight: 700; color: #BDB3A4">T</span><span style="font-size: 11px; font-weight: 700; color: #BDB3A4">W</span><span style="font-size: 11px; font-weight: 700; color: #BDB3A4">T</span><span style="font-size: 11px; font-weight: 700; color: #BDB3A4">F</span><span style="font-size: 11px; font-weight: 700; color: #BDB3A4">S</span><span style="font-size: 11px; font-weight: 700; color: #BDB3A4">S</span>
+<span class="ring" style="height: 28px; border-radius: 7px; background: #2A251D; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">8</span>
+<span style="height: 28px; border-radius: 7px; background: #2A251D; color: #BDB3A4; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">9</span>
+<span style="height: 28px; border-radius: 7px; background: #2A251D; color: #BDB3A4; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">10</span>
+<span style="height: 28px; border-radius: 7px; background: #2A251D; color: #BDB3A4; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">11</span>
+<span style="height: 28px; border-radius: 7px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">12</span>
+<span style="height: 28px; border-radius: 7px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">13</span>
+<span style="height: 28px; border-radius: 7px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">14</span>
+</div>
+
+<!-- 2 · same people as the chat -->
+<div style="background: #FFFFFF; color: #111214; border-radius: 14px; padding: 2px 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid #EEF0F1; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FDE68A; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">M</span><span><b style="font-weight: 600">Maria</b> <span style="color: #6A6D74">· Fri 12</span></span></span><span style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid</span></div>
+<div class="flash" style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 8px; margin: 0 -8px; border-radius: 8px; border-bottom: 1px solid #EEF0F1; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #BFDBFE; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">J</span><span><b style="font-weight: 600">Joy</b> <span style="color: #6A6D74">· Sat 13</span></span></span><span style="position: relative; display: inline-block; width: 66px; height: 20px"><span class="before" style="position: absolute; right: 0; background: #FCEBE2; color: #8A3410; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Checking</span><span class="after" style="position: absolute; right: 0; background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid ✓</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FBCFE8; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">A</span><span><b style="font-weight: 600">Ana</b> <span style="color: #6A6D74">· Sun 14 · 30 pax</span></span></span><span style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px">Paid</span></div>
+</div>
+
+<!-- 4 · optional counter -->
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #BDB3A4">Handled automatically</span><span style="font-size: 11px; font-weight: 700; color: #86EFAC">5 handled · 0 waiting</span></div>
+<div style="position: relative; height: 28px; overflow: hidden; border-radius: 8px; background: #2A251D">
+<span class="tickOld" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 12px; font-weight: 600; color: #FFFFFF"><span style="color: #86EFAC">✓</span>Showed Maria the open dates</span>
+<span class="tickNew" style="position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 12px; font-weight: 600; color: #FFFFFF"><span style="color: #86EFAC">✓</span>Payment from Joy matched</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- WHAT CHANGED -->
+<div style="display: flex; flex-direction: column; gap: 18px; padding-top: 30px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6A6D74">What changed</p>
+<div style="display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 1.55; color: #3F4147">
+<p style="margin: 0"><b style="color: #111214">1 · A real calendar.</b> Day letters and dates, booked days in orange, today ringed. It reads as a week at a glance instead of colored blocks.</p>
+<p style="margin: 0"><b style="color: #111214">2 · The same people as the chat.</b> Maria, Joy and Ana have the same avatars on both cards, so the messages visibly become bookings.</p>
+<p style="margin: 0"><b style="color: #111214">3 · One payment lands each loop.</b> When Joy's "Sent na po payment" arrives in the chat, her row lights up, Checking flips to Paid, and the week's total counts up by ₱4,500.</p>
+<p style="margin: 0; color: #55585F"><b style="color: #111214">4 · Optional:</b> a "5 handled · 0 waiting" count beside the ticker.</p>
+<p style="margin: 0; font-size: 13px; color: #6A6D74">₱ amounts are sample figures. Pause and reduced motion would cover this too: visitors who turn off motion see the "after" state.</p>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+</body>
+</html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const SECTIONS = [
   { id: "about", label: "About" },
@@ -11,7 +11,8 @@ const SECTIONS = [
   { id: "contact", label: "Contact" },
 ];
 
-export function SectionNav() {
+/** The section currently crossing the upper third of the screen. */
+function useActiveSection() {
   const [active, setActive] = useState("about");
 
   useEffect(() => {
@@ -21,7 +22,6 @@ export function SectionNav() {
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      // A section counts as current once it crosses the upper third of the screen.
       { rootMargin: "-30% 0px -60% 0px" },
     );
     for (const { id } of SECTIONS) {
@@ -30,6 +30,13 @@ export function SectionNav() {
     }
     return () => observer.disconnect();
   }, []);
+
+  return active;
+}
+
+/** Vertical list in the dark sidebar, from 1024px up. */
+export function SectionNav() {
+  const active = useActiveSection();
 
   return (
     <nav aria-label="Sections" className="hidden flex-col lg:flex">
@@ -54,6 +61,42 @@ export function SectionNav() {
           </a>
         );
       })}
+    </nav>
+  );
+}
+
+/** Sticky bar across the top below 1024px. Scrolls sideways; keeps the current section in view. */
+export function MobileSectionNav() {
+  const active = useActiveSection();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const strip = ref.current;
+    const link = strip?.querySelector<HTMLElement>(`[href="#${active}"]`);
+    if (!strip || !link) return;
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    strip.scrollTo({ left: link.offsetLeft - 24, behavior: instant ? "auto" : "smooth" });
+  }, [active]);
+
+  return (
+    <nav aria-label="Sections" className="sticky top-0 z-30 border-b border-[#3a3228] bg-rock lg:hidden">
+      <div ref={ref} className="flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-6">
+        {SECTIONS.map(({ id, label }) => {
+          const current = active === id;
+          return (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={current ? "true" : undefined}
+              className={`flex min-h-12 shrink-0 items-center border-b-2 px-2.5 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors ${
+                current ? "border-rock-accent text-white" : "border-transparent text-rock-muted hover:text-white"
+              }`}
+            >
+              {label}
+            </a>
+          );
+        })}
+      </div>
     </nav>
   );
 }

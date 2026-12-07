@@ -27,3 +27,22 @@ export function useOnScreen(ref: RefObject<Element | null>, threshold = 0.6) {
   }, [ref, threshold]);
   return visible;
 }
+
+// One site-wide "pause animations" switch (WCAG 2.2.2), shared by every looping animation.
+// shortcut: not remembered across visits; store it in localStorage if visitors ask.
+let paused = false;
+const listeners = new Set<() => void>();
+
+function onPausedChange(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
+export function usePausedMotion() {
+  return useSyncExternalStore(onPausedChange, () => paused, () => false);
+}
+
+export function toggleMotion() {
+  paused = !paused;
+  listeners.forEach((cb) => cb());
+}
