@@ -16,6 +16,15 @@
         "rule": "bounce-easing",
         "value": "animation: dot-bounce",
         "createdAt": "2026-12-07T14:48:04.635Z"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "public/mockups/redesign.html"
+        ],
+        "createdAt": "2026-12-13T11:27:54.795Z",
+        "reason": "Claude: purple is the existing CITEC UDays logo colour (#6D28D9/#EDE9FE in app/project-logos.tsx), not a theme accent"
       }
     ]
   }

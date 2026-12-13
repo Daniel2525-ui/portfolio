@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisdom Builds: logo concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111214;--muted:#55585f;--page:#eef0f1;--edge:#dce0e3;--accent:#c2410c;--rock:#17140f;--raised:#2a251d;--rtext:#e6ddd0;--rmuted:#bdb3a4;--racc:#f3a06c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;padding:56px 24px 96px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:800 44px/1.05 "Bricolage Grotesque";letter-spacing:-.035em}
+.lede{color:var(--muted);font-size:18px;margin:12px 0 40px;max-width:680px}
+.concept{background:#fff;border:1px solid var(--edge);border-radius:24px;padding:32px;margin-bottom:24px;display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:start}
+.hero{display:flex;flex-direction:column;gap:14px}
+.hero .big{width:200px;height:200px;filter:drop-shadow(0 20px 30px rgba(194,65,12,.28))}
+.num{font:700 12px Figtree;letter-spacing:.12em;text-transform:uppercase;color:#b9400f}
+h2{font:800 28px/1.1 "Bricolage Grotesque";letter-spacing:-.025em}
+.why{color:var(--muted);font-size:15.5px;margin-top:6px}
+.pick{display:inline-block;margin-top:10px;background:#fcebe2;color:#8a3410;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.use{border-radius:16px;padding:18px;border:1px solid var(--edge)}
+.use small{display:block;font:700 11px Figtree;letter-spacing:.1em;text-transform:uppercase;color:#6a6d74;margin-bottom:12px}
+.dark{background:var(--rock);border-color:var(--rock)}
+.dark small{color:var(--rmuted)}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup b{display:block;font:800 26px/1 "Bricolage Grotesque";letter-spacing:-.03em;color:#fff}
+.lockup span{display:block;font:600 14px Figtree;color:var(--racc);margin-top:5px}
+.lockup.light b{color:var(--ink)}.lockup.light span{color:#b9400f}
+.sizes{display:flex;align-items:end;gap:18px}
+.sizes figure{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#6a6d74}
+.tab{display:flex;align-items:center;gap:8px;background:#dfe3e6;border-radius:10px 10px 0 0;padding:9px 14px;width:fit-content;font-size:13px;font-weight:500}
+.tab+.addr{background:#fff;border:1px solid var(--edge);border-radius:0 10px 10px 10px;padding:8px 12px;font-size:13px;color:#6a6d74}
+.mail{border-radius:14px;overflow:hidden;border:1px solid var(--edge)}
+.mail .top{background:var(--rock);padding:14px 16px;display:flex;align-items:center;gap:10px}
+.mail .top b{color:#fff;font:700 15px Figtree;display:block}.mail .top span{color:var(--racc);font:600 12px Figtree}
+.mail .bar{height:3px;background:var(--accent)}
+.mail .body{padding:14px 16px;font-size:13px;color:#6a6d74}.mail .body strong{display:block;color:var(--ink);font:800 18px "Bricolage Grotesque";letter-spacing:-.02em}
+@media (max-width:900px){.concept{grid-template-columns:1fr}.uses{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Wisdom Builds: logo concepts</h1>
+  <p class="lede">Five directions in your current orange and “rock” colours. Each is shown big, at the tiny sizes a browser tab uses, in your dark sidebar with the name and tagline, on a light background, and at the top of your inquiry email.</p>
+  <div id="concepts"></div>
+</div>
+
+<script>
+// Every mark is drawn on a 32×32 grid so it stays sharp as a 16px browser-tab icon.
+const A = "#c2410c", W = "#ffffff";
+const tile = (inner, bg = A) => `<rect width="32" height="32" rx="8" fill="${bg}"/>${inner}`;
+const stroke = (d, w = 3.2) => `<path d="${d}" fill="none" stroke="${W}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const CONCEPTS = [
+  {
+    name: "Roofline W",
+    why: "A W whose middle point rises above the sides like the peak of a roof. It reads as your initial and as a house at the same time: the name and Proverbs 24:3 in one shape.",
+    pick: true,
+    svg: tile(stroke("M6.5 13.5 11 23.5 16 9l5 14.5 4.5-10") + `<path d="M9 26.2h14" stroke="${W}" stroke-width="2" stroke-linecap="round" opacity=".55"/>`),
+  },
+  {
+    name: "Open book roof",
+    why: "An open book whose two pages rise to a peak like a roof. Wisdom (the book) and a house (the roof) in one bold, simple shape that stays clear at every size.",
+    svg: tile(`<path d="M15 9.6 6.8 14.2v10.4l8.2-3.6z" fill="${W}" stroke="${W}" stroke-width="1.4" stroke-linejoin="round"/>` +
+      `<path d="M17 9.6l8.2 4.6v10.4L17 21z" fill="${W}" stroke="${W}" stroke-width="1.4" stroke-linejoin="round"/>`),
+  },
+  {
+    name: "Building blocks",
+    why: "A W built from rounded blocks, with the last one still being set in place (the lighter block). It says “we build software, piece by piece” and feels techy without being cold.",
+    svg: tile([[0, 0], [2, 0], [4, 0], [0, 1], [2, 1], [4, 1], [1, 2], [3, 2]]
+      .map(([c, r]) => `<rect x="${4.4 + c * 4.8}" y="${9.2 + r * 4.8}" width="4" height="4" rx="1.1" fill="${W}"${c === 2 && r === 0 ? ' opacity=".5"' : ""}/>`).join("")),
+  },
+  {
+    name: "House-shaped badge",
+    why: "The tile itself is a house instead of a square, with a clean W inside. Instantly different from every square app icon next to it, and the shape alone becomes recognisable.",
+    svg: `<path d="M16 3.6 28.4 13v13.4a2.6 2.6 0 0 1-2.6 2.6H6.2a2.6 2.6 0 0 1-2.6-2.6V13z" fill="${A}" stroke="${A}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      stroke("M9 15.5l3.1 9 3.9-7.2 3.9 7.2 3.1-9", 3),
+  },
+  {
+    name: "Code roof",
+    why: "A roof drawn as a code caret ^ over a typing cursor _. It reads as a little house and as code at the same time: exactly what you do, building homes for businesses online.",
+    svg: tile(stroke("M7.5 17.5 16 9.5l8.5 8", 3.6) + stroke("M12 23.5h8", 3.6)),
+  },
+];
+
+const icon = (svg, px) => `<svg width="${px}" height="${px}" viewBox="0 0 32 32" role="img" aria-label="Wisdom Builds logo">${svg}</svg>`;
+
+document.getElementById("concepts").innerHTML = CONCEPTS.map((c, i) => `
+  <section class="concept">
+    <div class="hero">
+      ${icon(c.svg, 200).replace("<svg", '<svg class="big"')}
+      <div>
+        <p class="num">Concept ${i + 1}</p>
+        <h2>${c.name}</h2>
+        <p class="why">${c.why}</p>
+        ${c.pick ? '<span class="pick">My recommendation</span>' : ""}
+      </div>
+    </div>
+    <div class="uses">
+      <div class="use dark"><small>Sidebar on your site</small>
+        <div class="lockup">${icon(c.svg, 52)}<div><b>Wisdom Builds</b><span>By wisdom a house is built</span></div></div>
+      </div>
+      <div class="use"><small>On a light background</small>
+        <div class="lockup light">${icon(c.svg, 52)}<div><b>Wisdom Builds</b><span>By wisdom a house is built</span></div></div>
+      </div>
+      <div class="use"><small>Small sizes (64, 32, 24, 16 px)</small>
+        <div class="sizes">${[64, 32, 24, 16].map((s) => `<figure>${icon(c.svg, s)}<figcaption>${s}</figcaption></figure>`).join("")}</div>
+      </div>
+      <div class="use"><small>Browser tab</small>
+        <div class="tab">${icon(c.svg, 16)} Wisdom Builds — Software for…</div>
+        <div class="addr">wisdombuilds.com</div>
+      </div>
+      <div class="use" style="grid-column:1/-1"><small>Top of your inquiry email</small>
+        <div class="mail"><div class="top">${icon(c.svg, 34)}<div><b>Wisdom Builds</b><span>By wisdom a house is built</span></div></div><div class="bar"></div>
+        <div class="body">NEW INQUIRY FROM YOUR WEBSITE<strong>Lola’s Bakeshop</strong>Food</div></div>
+      </div>
+    </div>
+  </section>`).join("");
+</script>
+</body>
+</html>

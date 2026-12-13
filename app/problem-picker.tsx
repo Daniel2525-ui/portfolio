@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Tabs } from "@heroui/react";
 
 type Problem = { problem: string; fix: string; icon: string; screen: string; example: [string, string][] };
 
@@ -30,22 +30,18 @@ function pillTone(status: string) {
   return "bg-page text-muted";
 }
 
-// The answer panel. On phones it opens right under the tapped problem; from tablet up it sits beside the list.
+// The answer panel: the fix, and a small sample screen of what it looks like.
 function Fix({
   problem,
-  id,
   className,
   inquiryHref,
 }: {
   problem: Problem;
-  id: string;
   className: string;
   inquiryHref: string;
 }) {
   return (
     <div
-      id={id}
-      aria-live="polite"
       className={`relative flex-col gap-5 overflow-hidden rounded-[20px] bg-rock p-6 pb-14 text-rock-text sm:p-7 sm:pb-16 ${className}`}
     >
       <div className="flex items-center gap-3">
@@ -95,7 +91,7 @@ function Fix({
         Need this? Tell me about it →
       </a>
 
-      {/* The "Built on the Rock" layers along the bottom edge. */}
+      {/* The rock layers along the bottom edge. */}
       <svg
         aria-hidden="true"
         viewBox="0 0 400 40"
@@ -117,39 +113,34 @@ function Fix({
   );
 }
 
+// HeroUI Tabs: arrow keys move between problems, and its indicator slides to the picked tab.
 export function ProblemPicker({ problems, inquiryHref }: { problems: Problem[]; inquiryHref: string }) {
-  const [picked, setPicked] = useState(0);
-
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <ul className="flex flex-col gap-1">
-        {problems.map((p, i) => {
-          const active = i === picked;
-          return (
-            <li key={p.problem} className="flex flex-col gap-2">
-              <button
-                type="button"
-                aria-pressed={active}
-                aria-controls="problem-fix problem-fix-inline"
-                onClick={() => setPicked(i)}
-                className={`flex min-h-12 w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left leading-snug transition-colors ${
-                  active
-                    ? "border-accent bg-card font-bold text-ink"
-                    : "border-transparent font-semibold text-muted hover:bg-card hover:text-ink"
-                }`}
-              >
-                <Icon d={p.icon} className={`size-5 shrink-0 ${active ? "text-accent-ink" : "text-subtle"}`} />
-                {p.problem}
-              </button>
-              {active && (
-                <Fix problem={p} id="problem-fix-inline" className="mb-3 flex md:hidden" inquiryHref={inquiryHref} />
-              )}
-            </li>
-          );
-        })}
-      </ul>
-
-      <Fix problem={problems[picked]} id="problem-fix" className="hidden md:flex" inquiryHref={inquiryHref} />
-    </div>
+    <Tabs className="gap-4">
+      <Tabs.ListContainer className="self-start bg-[rgb(17_18_20/0.06)] max-w-full">
+        <Tabs.List aria-label="Problems I solve">
+          {problems.map((p) => (
+            <Tabs.Tab
+              key={p.screen}
+              id={p.screen}
+              className="h-10 gap-2 whitespace-nowrap px-4 text-[15px] font-semibold text-muted aria-selected:text-ink"
+            >
+              <Icon d={p.icon} className="size-4 shrink-0" />
+              {p.screen}
+              <Tabs.Indicator className="bg-card" />
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
+      </Tabs.ListContainer>
+      {problems.map((p) => (
+        <Tabs.Panel key={p.screen} id={p.screen} className="grid gap-4 p-0 md:grid-cols-2">
+          <div className="flex flex-col justify-center gap-3 rounded-[20px] border border-edge bg-card p-6 sm:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-subtle">Sounds familiar?</p>
+            <p className="fade-in font-display text-2xl font-bold leading-tight text-ink sm:text-[28px]">“{p.problem}”</p>
+          </div>
+          <Fix problem={p} className="flex" inquiryHref={inquiryHref} />
+        </Tabs.Panel>
+      ))}
+    </Tabs>
   );
 }

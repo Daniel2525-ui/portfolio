@@ -1,12 +1,16 @@
 import Image from "next/image";
+import { BrandMark } from "./brand-mark";
 import { MobileSectionNav, SectionNav } from "./section-nav";
 import { ChaosToCalm } from "./chaos-to-calm";
 import { SweetNibletsLogo, UDaysLogo } from "./project-logos";
-import { ContactDemo } from "./contact-demo";
+import { ContactForm } from "./contact-form";
 import { ProblemPicker } from "./problem-picker";
 import { ProcessSteps } from "./process-steps";
+import { Headline, MagneticLink, ScrollScale } from "./motion-bits";
+import { BeforeAfter } from "./before-after";
+import { Faq } from "./faq";
+import { CONTACT_EMAIL } from "./contact-email";
 
-const CONTACT_EMAIL = "erledanielsudario@gmail.com";
 const GITHUB_URL = "https://github.com/Daniel2525-ui";
 
 // Optional details: each one appears on the site only once it is filled in.
@@ -14,6 +18,7 @@ const SCHOOL: string = ""; // e.g. "Father Saturnino Urios University"
 const EXPECTED_GRADUATION: string = ""; // e.g. "2027"
 const PHONE: string = ""; // e.g. "0912 345 6789"
 const MESSENGER_URL: string = ""; // e.g. "https://m.me/yourpage"
+const FACEBOOK_URL: string = "https://www.facebook.com/erledaniel.sudario"; // e.g. "https://www.facebook.com/yourname"
 
 // Client quotes. The one below is a SAMPLE so you can see the layout: it shows a visible
 // "Sample review" tag. Replace it with the owner's real words (and set sample: false) before you deploy.
@@ -115,9 +120,8 @@ const PROBLEMS: { problem: string; fix: string; icon: string; screen: string; ex
   },
 ];
 
-const INQUIRY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Inquiry from your website")}&body=${encodeURIComponent(
-  "Business name:\nWhat you do:\nThe task that takes up most of your time:\n",
-)}`;
+// Every "tell me about it" button leads to the contact form.
+const INQUIRY_HREF = "#contact";
 
 const MORE_WORK = [
   {
@@ -161,22 +165,27 @@ const STUDYING = [SCHOOL && `at ${SCHOOL}`, EXPECTED_GRADUATION && `(class of ${
 const FAQS = [
   {
     q: "Who will I be working with?",
+    icon: "M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21a8 8 0 0 1 16 0",
     a: `Me, Erle Daniel Sudario. I'm an Information Technology student${STUDYING ? ` ${STUDYING}` : ""}, and I build every project myself, so you always talk to the person doing the work.`,
   },
   {
     q: "Do I need to know anything technical?",
+    icon: "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z",
     a: "No. You tell me how your business works, and I handle the technical side and explain things in plain language.",
   },
   {
     q: "How much does it cost?",
+    icon: "M7 21V3h6a5 5 0 0 1 0 10H7M4 7h16M4 10h16",
     a: "Every business is different, so I give you a price after a short conversation about what you need.",
   },
   {
     q: "Do I own the website or system?",
+    icon: "M11 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11.8 11.8L4 19.6V21h3v-2h2v-2h2l1.6-1.6",
     a: "It is built for your business and runs under your name. We agree on hosting and handover before work starts.",
   },
   {
     q: "What happens after launch?",
+    icon: "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3",
     a: "Your team is shown how to use it, and I stay on for fixes and changes as your business grows.",
   },
 ];
@@ -185,7 +194,7 @@ const sectionHeading = "font-display text-3xl font-bold tracking-[-0.02em] text-
 const panel = "rounded-2xl border border-edge bg-card";
 const HEADLINE = ["Software", "that", "gives", "you", "your", "time", "back."];
 
-// The "Built on the Rock" motif: wavy rock layers, the lowest one in the accent color.
+// The rock-layer motif (a solid foundation): wavy rock layers, the lowest one in the accent color.
 // The lines are drawn wider than their box so they can glide in once (the `glide` class in globals.css).
 function Strata({ className, layers, base = "#c2410c" }: { className?: string; layers: string[]; base?: string }) {
   return (
@@ -214,43 +223,24 @@ function Strata({ className, layers, base = "#c2410c" }: { className?: string; l
 export default function Home() {
   return (
     <div className="flex flex-col lg:flex-row">
-      <header className="relative flex flex-col gap-6 bg-rock px-6 pb-7 pt-3 text-rock-text sm:pb-9 sm:pt-4 lg:gap-8 sm:px-8 lg:sticky lg:top-0 lg:h-screen lg:w-[380px] lg:shrink-0 lg:justify-between lg:px-10 lg:py-16 xl:w-[420px] xl:px-12">
+      <MobileSectionNav />
+      <header className="relative flex flex-col gap-6 bg-rock text-rock-text lg:sticky lg:top-0 lg:h-screen lg:w-[380px] lg:shrink-0 lg:justify-between lg:px-10 lg:py-16 xl:w-[420px] xl:px-12">
         <div className="flex flex-col gap-5 lg:gap-8">
-          {/* Phones and tablets: brand on the left, GitHub on the right, above a thin rule. */}
-          <div className="flex items-center justify-between border-b border-rock-raised pb-3 lg:hidden">
-            <p className="text-sm font-bold text-rock-accent">
-              BuildWise <span className="font-semibold text-rock-muted">· Built on the Rock</span>
-            </p>
-            <a
-              href={GITHUB_URL}
-              className="-mr-2 inline-flex min-h-11 items-center px-2 text-sm font-semibold text-white hover:text-rock-accent"
-            >
-              GitHub ↗
-            </a>
-          </div>
           <div className="flex flex-col gap-5 lg:gap-3.5">
-            {/* Photo beside the name on phones and tablets, stacked above it in the sidebar. */}
+            {/* Logo above the name in the sidebar; on phones it lives in the top bar instead. */}
             <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3.5">
-              <Image
-                src="/daniel.png"
-                alt="Photo of Erle Daniel Sudario"
-                width={176}
-                height={176}
-                priority
-                className="size-[68px] shrink-0 rounded-full border-[3px] border-rock-raised bg-rock-raised object-cover sm:size-[76px] lg:size-[88px]"
-              />
+              <BrandMark className="hidden size-[88px] shrink-0 lg:block" />
               <div className="flex flex-col gap-1.5 lg:gap-3.5">
-                <p className="hidden text-[15px] font-bold text-rock-accent lg:block">
-                  BuildWise <span className="font-semibold text-rock-muted">· Built on the Rock</span>
-                </p>
-                <h1 className="font-display text-[28px] font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl lg:text-[46px] lg:leading-none">
-                  Erle Daniel Sudario
+                {/* On phones the top bar already shows the name, so the heading is kept for screen readers only. */}
+                <h1 className="sr-only font-display font-extrabold tracking-[-0.03em] text-white lg:not-sr-only lg:text-[46px] lg:leading-none">
+                  Wisdom Builds
                 </h1>
-                <p className="font-medium sm:text-lg">Software for small businesses</p>
+                <p className="hidden text-[15px] font-bold text-rock-accent lg:block">By wisdom a house is built</p>
+                <p className="hidden text-lg font-medium lg:block">Software for small businesses</p>
               </div>
             </div>
-            {/* One wrapped row on phones; a stacked list in the sidebar. */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:flex-col lg:items-start lg:gap-3.5">
+            {/* Sidebar only: on phones the top bar is all that shows above the content. */}
+            <div className="hidden flex-col items-start gap-3.5 lg:flex">
               <p className="flex items-center gap-2 text-sm text-rock-muted lg:text-[15px]">
                 <svg
                   viewBox="0 0 24 24"
@@ -270,54 +260,43 @@ export default function Home() {
               <p className="hidden max-w-xs leading-relaxed text-rock-muted lg:block">
                 I turn ideas and messy workflows into web software that people actually use.
               </p>
-              <p className="flex items-center gap-2 text-sm font-semibold">
-                <span aria-hidden="true" className="size-2 rounded-full bg-live" />
-                Available for new projects
+              <p className="flex items-center gap-2 text-sm font-semibold lg:text-[15px]">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-rock-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                I reply within one working day
               </p>
             </div>
           </div>
           <SectionNav />
         </div>
-        <a
-          href={GITHUB_URL}
-          className="hidden self-start py-2.5 text-[15px] font-semibold text-white hover:text-rock-accent lg:block"
-        >
-          GitHub ↗
-        </a>
         {/* Sits in the sidebar's bottom padding, so it never pushes the links off short screens. */}
         <Strata className="absolute inset-x-0 bottom-2 hidden h-12 lg:block" layers={["#2e2820", "#3a3228"]} />
       </header>
 
-      <MobileSectionNav />
 
-      <main className="mx-auto flex w-full min-w-0 overflow-x-clip max-w-[1000px] flex-1 flex-col gap-24 px-6 pb-12 pt-10 sm:px-8 sm:py-16 lg:px-14 lg:py-24">
+      <main className="mx-auto flex w-full min-w-0 overflow-x-clip max-w-[1000px] flex-1 flex-col gap-24 px-5 pb-12 pt-10 sm:px-8 sm:py-16 lg:px-14 lg:py-24">
         <section id="about" aria-label="About" className="flex scroll-mt-24 flex-col gap-10">
           <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div className="flex flex-col gap-6">
-              <h2 className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-[56px] xl:text-[60px]">
-                {HEADLINE.map((word, i) => (
-                  <span key={word}>
-                    <span
-                      className={`word ${i >= 4 ? "text-accent" : ""}`}
-                      style={{ animationDelay: `${0.05 + i * 0.1}s` }}
-                    >
-                      {word}
-                    </span>{" "}
-                  </span>
-                ))}
-              </h2>
+              <Headline
+                words={HEADLINE}
+                accentFrom={4}
+                className="font-display text-[40px] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-[56px] xl:text-[60px]"
+              />
               <p className="intro text-lg leading-[1.7] text-body">
-                BuildWise is my studio in Cabadbaran City, Philippines. I replace manual, message-by-message work with a
-                website your customers enjoy and simple tools your team runs the day from. You deal with one person,
-                from the first talk to launch and after.
+                Wisdom Builds is my company, based in Cabadbaran City, Philippines. I replace manual, message-by-message
+                work with a website your customers enjoy and simple tools your team runs the day from. You deal with one
+                person, from the first talk to launch and after.
               </p>
               <div className="intro flex flex-wrap items-center gap-3">
-                <a
+                <MagneticLink
                   href={INQUIRY_HREF}
-                  className="rounded-xl bg-accent px-5 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-accent-deep"
+                  className="rounded-xl bg-accent px-5 py-3.5 font-bold text-white transition-colors hover:bg-accent-deep"
                 >
                   Tell me what slows you down
-                </a>
+                </MagneticLink>
                 <a href="#work" className="px-1.5 py-3.5 font-bold hover:text-accent-ink">
                   See my work ↓
                 </a>
@@ -352,7 +331,7 @@ export default function Home() {
           {PROJECTS.map((p) => (
             <div
               key={p.name}
-              className="reveal -mx-6 flex flex-col gap-7 bg-rock px-6 py-14 text-rock-text sm:-mx-8 sm:px-8 lg:-mx-6 lg:rounded-3xl lg:px-10 lg:py-14"
+              className="reveal -mx-5 flex flex-col gap-7 bg-rock px-5 py-14 text-rock-text sm:-mx-8 sm:px-8 lg:-mx-6 lg:rounded-3xl lg:px-10 lg:py-14"
             >
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-2">
@@ -371,6 +350,7 @@ export default function Home() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
+              <ScrollScale className="w-full">
               <div className="lift overflow-hidden rounded-2xl border border-rock-raised">
                 <div className="flex items-center gap-3 bg-rock-raised px-3.5 py-2.5">
                   <span aria-hidden="true" className="flex gap-1.5">
@@ -391,19 +371,8 @@ export default function Home() {
                   className="aspect-video w-full object-cover object-top sm:aspect-[2/1]"
                 />
               </div>
-              <dl className="grid items-center gap-4 text-[15px] leading-relaxed md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-                <div className="rounded-xl bg-[#221e17] p-5">
-                  <dt className="text-xs font-bold uppercase tracking-[0.1em] text-rock-muted">Before</dt>
-                  <dd className="mt-2">{p.before}</dd>
-                </div>
-                <span aria-hidden="true" className="hidden text-3xl text-rock-accent md:block">
-                  →
-                </span>
-                <div className="rounded-xl bg-accent-soft p-5 text-[#3f2a1e]">
-                  <dt className="text-xs font-bold uppercase tracking-[0.1em] text-accent-deep">Now</dt>
-                  <dd className="mt-2">{p.now}</dd>
-                </div>
-              </dl>
+              </ScrollScale>
+              <BeforeAfter before={p.before} now={p.now} />
               {p.result && <p className="font-semibold text-rock-accent">{p.result}</p>}
               <ul className="flex flex-wrap gap-1.5">
                 {p.features.map((f) => (
@@ -466,29 +435,42 @@ export default function Home() {
           <ProcessSteps steps={STEPS} />
         </section>
 
-        <section id="faq" className="reveal flex scroll-mt-24 flex-col gap-2">
-          <h2 className={`${sectionHeading} mb-4`}>Questions owners ask</h2>
-          <div className={`${panel} divide-y divide-edge px-5`}>
-            {FAQS.map((f) => (
-              <details key={f.q} className="group py-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span
-                    aria-hidden="true"
-                    className="text-xl text-accent-ink transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="pb-4 text-[15px] leading-relaxed text-muted">{f.a}</p>
-              </details>
-            ))}
+        <section
+          id="faq"
+          className="reveal grid scroll-mt-24 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-12"
+        >
+          <div className="flex flex-col items-start gap-4 lg:sticky lg:top-12 lg:self-start">
+            <h2 className={sectionHeading}>Questions owners ask</h2>
+            <p className="max-w-[40ch] text-[17px] leading-relaxed text-muted">
+              Plain answers to what business owners usually ask before we start.
+            </p>
+            {/* For anything the list doesn't cover. */}
+            <div className="mt-2 flex w-full max-w-[360px] items-center gap-3.5 rounded-2xl bg-rock p-4 text-rock-text">
+              <Image
+                src="/daniel.png"
+                alt=""
+                width={48}
+                height={48}
+                className="size-12 shrink-0 rounded-full object-cover ring-2 ring-white/20"
+              />
+              <div className="flex flex-col">
+                <p className="font-semibold text-white">Still wondering about something?</p>
+                <a
+                  href={INQUIRY_HREF}
+                  className="inline-flex min-h-9 items-center text-sm font-bold text-rock-accent hover:text-white"
+                >
+                  Ask me directly →
+                </a>
+              </div>
+            </div>
           </div>
+
+          <Faq faqs={FAQS} />
         </section>
 
         <section
           id="contact"
-          className="on-accent reveal relative grid scroll-mt-24 items-center gap-10 overflow-hidden rounded-3xl bg-accent px-8 pb-28 pt-12 text-white sm:px-12 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_340px]"
+          className="on-accent reveal relative grid scroll-mt-24 items-center gap-10 overflow-hidden rounded-3xl bg-accent px-5 pb-28 pt-12 text-white sm:px-12 sm:pt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
         >
           <Strata className="absolute inset-x-0 bottom-0 h-24" layers={["#ffffff2e", "#ffffff42"]} base="#17140f" />
           <div className="relative flex flex-col items-start gap-4">
@@ -498,12 +480,6 @@ export default function Home() {
             <p className="relative max-w-xl text-lg text-[#fff1e8]">
               Tell me about it in a few lines, and I’ll reply with a simple way software could handle it. No commitment.
             </p>
-            <a
-              href={INQUIRY_HREF}
-              className="relative rounded-xl bg-rock px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-black"
-            >
-              Tell me your biggest time‑waster
-            </a>
             <p className="relative text-[15px] text-[#fff1e8]">
               Or email{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-white">
@@ -526,21 +502,27 @@ export default function Home() {
             )}
           </div>
 
-          <ContactDemo />
+          <ContactForm email={CONTACT_EMAIL} />
         </section>
 
         <footer className="flex flex-col gap-8 border-t border-edge pt-10 text-sm text-muted sm:gap-10 sm:pt-12">
           <div className="grid gap-8 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] sm:gap-10">
             <div className="flex flex-col gap-3">
               <p className="font-display text-xl font-extrabold tracking-[-0.02em] text-ink">
-                BuildWise <span className="font-sans text-[15px] font-semibold text-muted">· Built on the Rock</span>
+                Wisdom Builds{" "}
+                <span className="block font-sans text-[15px] font-semibold text-muted sm:inline">
+                  <span className="hidden sm:inline">· </span>By wisdom a house is built
+                </span>
               </p>
               <p className="max-w-[34ch] leading-relaxed">
-                Software for small businesses, by Erle Daniel Sudario in Cabadbaran City, Philippines.
+                Software for businesses, by Erle Daniel Sudario in Cabadbaran City, Philippines.
               </p>
               <p className="flex items-center gap-2 font-semibold text-ink">
-                <span aria-hidden="true" className="size-2 rounded-full bg-live" />
-                Available for new projects
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-accent-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                I reply within one working day
               </p>
             </div>
 
@@ -577,6 +559,18 @@ export default function Home() {
                       </a>
                     </li>
                   )}
+                  {FACEBOOK_URL && (
+                    <li>
+                      <a
+                        href={FACEBOOK_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9"
+                      >
+                        Facebook ↗
+                      </a>
+                    </li>
+                  )}
                   <li>
                     <a href={GITHUB_URL} className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9">
                       GitHub ↗
@@ -606,14 +600,14 @@ export default function Home() {
 
           <figure className="flex flex-col gap-2 rounded-2xl bg-card px-6 py-5">
             <blockquote className="font-display text-lg font-bold leading-snug text-ink">
-              “Everyone then who hears these words of mine and does them will be like a wise man who built his house on
-              the rock.”
+              “By wisdom a house is built, and by understanding it is established; by knowledge the rooms are filled
+              with all precious and pleasant riches.”
             </blockquote>
-            <figcaption className="text-subtle">Matthew 7:24 (ESV)</figcaption>
+            <figcaption className="text-subtle">Proverbs 24:3–4 (ESV)</figcaption>
           </figure>
 
           <div className="flex items-center justify-between gap-4 border-t border-edge pt-2 text-subtle">
-            <p>© 2026 BuildWise</p>
+            <p>© 2026 Wisdom Builds</p>
             <a
               href="#about"
               className="-mr-2 inline-flex min-h-11 items-center whitespace-nowrap px-2 font-semibold text-ink hover:text-accent-ink"

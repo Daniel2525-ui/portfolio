@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MotionToggle } from "./motion-toggle";
 import { TodayCard } from "./today-card";
@@ -109,6 +110,9 @@ function Avatar({ name, tint }: { name: string; tint: string }) {
 
 export function ChaosToCalm() {
   const ref = useRef<HTMLDivElement>(null);
+  // -1 → 1 as the visual scrolls through the screen; the two cards move against each other by it.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const parallax = useTransform(scrollYProgress, [0, 1], [1, -1]);
   const visible = useOnScreen(ref, 0.3);
   const reduced = useReducedMotion();
   const userPaused = usePausedMotion();
@@ -135,11 +139,12 @@ export function ChaosToCalm() {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <div
+      <motion.div
         ref={ref}
         role="img"
         aria-label="A busy chat full of customer questions and payment screenshots becomes one organized screen. It steps through the week day by day, showing each day's bookings and takings, and marks a customer's payment as paid the moment it arrives."
         className={`relative mx-auto flex w-full max-w-[460px] flex-col items-center gap-2 sm:block sm:h-[560px] ${paused ? "motion-paused" : ""}`}
+        style={reduced ? undefined : ({ "--p": parallax } as MotionStyle)}
       >
         {/* Faint dot grid so the cards sit on a surface; fades out toward the edges. */}
         <div
@@ -148,7 +153,7 @@ export function ChaosToCalm() {
         />
 
         <div
-          className="chaos relative flex w-full max-w-[340px] -rotate-2 flex-col self-start sm:absolute sm:left-0 sm:top-0 sm:w-[70%] sm:max-w-[300px] sm:-rotate-[4deg] gap-2 rounded-[20px] border border-edge bg-card p-3.5 shadow-[0_24px_50px_-30px_rgba(20,30,40,0.4)]"
+          className="chaos relative flex w-full max-w-[340px] -rotate-2 flex-col self-start sm:[transform:translateY(calc(var(--p,0)*40px))] sm:absolute sm:left-0 sm:top-0 sm:w-[70%] sm:max-w-[300px] sm:-rotate-[4deg] gap-2 rounded-[20px] border border-edge bg-card p-3.5 shadow-[0_24px_50px_-30px_rgba(20,30,40,0.4)]"
           style={at(CALM)}
         >
           <div className="flex items-center justify-between border-b border-page px-1 pb-2 pt-0.5">
@@ -214,9 +219,18 @@ export function ChaosToCalm() {
                       </span>
                     ) : (
                       <span className="flex items-center gap-2 self-start rounded-[14px_14px_14px_4px] bg-page p-1.5 text-xs text-muted">
-                        {/* A GCash payment screenshot: blue tile with a G. */}
-                        <span className="flex h-[30px] w-10 items-center justify-center rounded-lg bg-[#007dfe] font-display text-[15px] font-extrabold text-white">
-                          G
+                        {/* A GCash payment screenshot: blue tile with a GCash-style "G" (open ring, crossbar and signal waves). */}
+                        <span className="flex h-[30px] w-10 items-center justify-center rounded-lg bg-[#007dfe]">
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="size-[22px]"
+                            fill="none"
+                            stroke="white"
+                            strokeLinecap="round"
+                          >
+                            <path d="M18.4 7.2A8 8 0 1 0 20 12h-7.5" strokeWidth="2.6" />
+                            <path d="M9.6 9.6a3.4 3.4 0 0 0 0 4.8M7.4 7.4a6.5 6.5 0 0 0 0 9.2" strokeWidth="1.6" />
+                          </svg>
                         </span>
                         IMG_2041.jpg
                         <span className="text-[11px] text-subtle">{m.time}</span>
@@ -270,7 +284,7 @@ export function ChaosToCalm() {
           enterAt={CALM}
           paused={paused}
           reduced={reduced}
-          className="calm relative flex w-full max-w-[330px] rotate-1 flex-col gap-3 self-end rounded-[22px] bg-rock p-4 text-rock-text shadow-[0_30px_60px_-28px_rgba(20,20,20,0.6)] sm:absolute sm:bottom-0 sm:right-0 sm:w-[68%] sm:max-w-[310px] sm:rotate-2"
+          className="calm relative flex w-full max-w-[330px] rotate-1 flex-col sm:[transform:translateY(calc(var(--p,0)*-50px))] gap-3 self-end rounded-[22px] bg-rock p-4 text-rock-text shadow-[0_30px_60px_-28px_rgba(20,20,20,0.6)] sm:absolute sm:bottom-0 sm:right-0 sm:w-[68%] sm:max-w-[310px] sm:rotate-2"
         >
           {/* What the system just did with each incoming message, in step with the chat. */}
           <div className="settle flex flex-col gap-1" style={at(CALM + 1.2)}>
@@ -301,7 +315,7 @@ export function ChaosToCalm() {
             </div>
           </div>
         </TodayCard>
-      </div>
+      </motion.div>
       <MotionToggle className="self-end" />
     </div>
   );

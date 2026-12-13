@@ -1,4 +1,22 @@
 @import "tailwindcss";
+@import "@heroui/styles";
+
+/* HeroUI reads these. They match the Wisdom Builds tokens below, because HeroUI's own `--color-accent`,
+   `--color-muted` and `--color-accent-soft` share names with ours and must resolve to the same colours. */
+:root {
+  --background: #eef0f1;
+  --foreground: #111214;
+  --surface: #ffffff;
+  --muted: #55585f;
+  --border: #dce0e3;
+  --accent: #c2410c;
+  --accent-foreground: #ffffff;
+  --accent-soft: #fcebe2;
+  --accent-soft-foreground: #8a3410;
+  --focus: #c2410c;
+  --field-background: #f4f5f6;
+  --radius: 0.75rem;
+}
 
 @theme inline {
   --font-sans: var(--font-figtree), system-ui, sans-serif;
@@ -101,11 +119,6 @@ h3 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .word {
-    display: inline-block;
-    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
   .intro {
     animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
   }
