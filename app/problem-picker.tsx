@@ -1,6 +1,7 @@
 "use client";
 
 import { Tabs } from "@heroui/react";
+import { FIX_GLOW, FixScreen } from "./fix-screens";
 import { ProblemScene, SCENES } from "./problem-scenes";
 
 type Problem = { problem: string; fix: string; icon: string; screen: string; example: [string, string][] };
@@ -22,16 +23,7 @@ function Icon({ d, className }: { d: string; className: string }) {
   );
 }
 
-// Status pills keep one meaning everywhere: green is good, orange needs a look, grey is just information.
-const GOOD = ["Open", "Paid", "Up", "OK", "Automatic", "Yes"];
-const LOOK = ["Checking", "Low", "8 left"];
-function pillTone(status: string) {
-  if (GOOD.includes(status)) return "bg-ok-soft text-ok";
-  if (LOOK.includes(status)) return "bg-accent-soft text-accent-deep";
-  return "bg-page text-muted";
-}
-
-// The answer panel: the fix, and a small sample screen of what it looks like.
+// The answer panel: the fix, and a small sample screen of it at work.
 function Fix({
   problem,
   className,
@@ -43,8 +35,14 @@ function Fix({
 }) {
   return (
     <div
-      className={`relative flex-col gap-5 overflow-hidden rounded-[20px] bg-rock p-6 pb-14 text-rock-text sm:p-7 sm:pb-16 ${className}`}
+      className={`relative isolate flex-col gap-5 overflow-hidden rounded-[20px] bg-rock p-6 pb-14 text-rock-text sm:p-7 sm:pb-16 ${className}`}
     >
+      {/* A soft glow in this problem's colour, top right. */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-[35%] -right-[30%] -z-10 aspect-square w-[80%] rounded-full opacity-35"
+        style={{ background: `radial-gradient(${FIX_GLOW[problem.screen] ?? "transparent"}, transparent 65%)` }}
+      />
       <div className="flex items-center gap-3">
         <span
           key={problem.problem}
@@ -58,32 +56,8 @@ function Fix({
         {problem.fix}
       </p>
 
-      {/* A small app window, so the fix reads as a real screen rather than a list. */}
-      <div className="mt-auto overflow-hidden rounded-2xl bg-card text-ink shadow-[0_18px_40px_-24px_rgba(0,0,0,0.7)]">
-        <div className="flex items-center gap-2 border-b border-page px-4 py-2.5">
-          <span aria-hidden="true" className="flex gap-1">
-            <span className="size-2 rounded-full bg-strata" />
-            <span className="size-2 rounded-full bg-strata" />
-            <span className="size-2 rounded-full bg-strata" />
-          </span>
-          <span className="ml-1 text-xs font-bold text-muted">{problem.screen}</span>
-          <span className="ml-auto text-[11px] font-semibold text-subtle">Example</span>
-        </div>
-        <ul key={problem.problem} className="px-4 py-1">
-          {problem.example.map(([label, status], i) => (
-            <li
-              key={label}
-              className="fade-in flex items-center justify-between gap-3 border-b border-page py-3 text-[15px] last:border-0"
-              style={{ animationDelay: `${0.08 + i * 0.07}s` }}
-            >
-              <span className="font-semibold">{label}</span>
-              <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${pillTone(status)}`}>
-                {status}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* A small app window showing the fix at work, so it reads as a real screen rather than a list. */}
+      <FixScreen key={problem.screen} screen={problem.screen} example={problem.example} />
 
       <a
         href={inquiryHref}

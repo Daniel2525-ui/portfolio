@@ -390,6 +390,36 @@ h3 {
   .sc-gone5 { animation: sc-gone5 8s ease-in infinite both; }
 }
 
+/* Solutions fix screens (app/fix-screens.tsx). Without motion, the finished state shows:
+   the new pill word, the toast and the search result in place, the line drawn and the ring full. */
+.fx-swap-a { opacity: 0; }
+.fx-draw { stroke-dasharray: 420; }
+.fx-ring { stroke-dasharray: 138; stroke-dashoffset: 3; }
+@keyframes fx-swap-a { 0%, 30% { opacity: 1; transform: none; } 38%, 92% { opacity: 0; transform: translateY(-6px); } 100% { opacity: 1; } }
+@keyframes fx-swap-b { 0%, 30% { opacity: 0; transform: translateY(6px); } 38%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes fx-highlight { 0%, 28%, 60%, 100% { background-color: transparent; } 34%, 50% { background-color: #fdf1ea; } }
+@keyframes fx-toast { 0%, 36% { opacity: 0; transform: translateY(16px); } 42%, 85% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(16px); } }
+@keyframes fx-slide { 0% { opacity: 0; transform: translateX(-14px); } 10%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes fx-draw { 0% { stroke-dashoffset: 420; } 45%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes fx-area { 0%, 30% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fx-up { 50% { transform: scale(1.08); } }
+@keyframes fx-hit { 0%, 25% { opacity: 0; transform: translateY(10px); } 35%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes fx-ring { 0%, 10% { stroke-dashoffset: 138; } 45%, 92% { stroke-dashoffset: 3; } 100% { stroke-dashoffset: 138; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-swap-a { opacity: 1; animation: fx-swap-a 6s ease-in-out infinite; }
+  .fx-swap-b { animation: fx-swap-b 6s ease-in-out infinite; }
+  .fx-highlight { animation: fx-highlight 6s ease-in-out infinite; }
+  .fx-toast { animation: fx-toast 6s cubic-bezier(0.2, 0.9, 0.3, 1.2) infinite both; }
+  .fx-slide { animation: fx-slide 6s cubic-bezier(0.2, 0.9, 0.3, 1.1) infinite both; }
+  .fx-draw { animation: fx-draw 5s ease-in-out infinite; }
+  .fx-area { animation: fx-area 5s ease-in-out infinite; }
+  .fx-up { animation: fx-up 1.8s ease-in-out infinite; }
+  .fx-hit { animation: fx-hit 6s cubic-bezier(0.2, 0.9, 0.3, 1.2) infinite both; }
+  .fx-ring { animation: fx-ring 6s ease-out infinite; }
+  .fx-spin { animation: sc-spin 0.8s linear infinite; }
+}
+
 /* Visitor pressed "Pause animation": freeze everything inside. */
 .motion-paused,
 .motion-paused * {

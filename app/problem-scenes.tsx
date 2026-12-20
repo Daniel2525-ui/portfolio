@@ -258,10 +258,10 @@ function Inventory({ tick }: { tick: number }) {
           {cycle(8, 0, tick)}
         </T>
       </g>
-      <circle className="sc-ring" cx="485" cy="60" r="30" fill={A} />
+      <circle className="sc-ring" cx="465" cy="60" r="30" fill={A} />
       <g className="sc-pulse">
-        <rect x="440" y="44" width="90" height="34" rx="17" fill={A} />
-        <T x={485} y={66} anchor="middle" fill="#fff" w={800} size={14}>
+        <rect x="420" y="44" width="90" height="34" rx="17" fill={A} />
+        <T x={465} y={66} anchor="middle" fill="#fff" w={800} size={14}>
           0 left
         </T>
       </g>
