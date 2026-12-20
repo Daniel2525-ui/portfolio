@@ -327,10 +327,31 @@ function Automations({ tick }: { tick: number }) {
   );
 }
 
-function Website({ tick, still }: { tick: number; still: boolean }) {
-  const query = "corn cups near me";
-  const n = tick % (query.length + 6);
-  const typed = still ? query : query.slice(0, Math.min(n, query.length)) + (n < query.length ? "|" : "");
+const QUERY = "corn cups near me";
+
+/** Types `text` at a person's pace: 60–160 ms a key, a beat longer at spaces, then holds and starts over. */
+function useTyped(text: string, moving: boolean) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!moving) return;
+    let i = 0;
+    let id: ReturnType<typeof setTimeout>;
+    const next = () => {
+      i = i >= text.length ? 0 : i + 1;
+      setN(i);
+      const wait =
+        i === text.length ? 2200 : i === 0 ? 500 : 60 + Math.random() * 100 + (text[i] === " " ? 80 : 0);
+      id = setTimeout(next, wait);
+    };
+    id = setTimeout(next, 500);
+    return () => clearTimeout(id);
+  }, [text, moving]);
+  return n;
+}
+
+function Website({ still, moving }: { still: boolean; moving: boolean }) {
+  const n = useTyped(QUERY, moving);
+  const typed = still ? QUERY : QUERY.slice(0, n) + (n < QUERY.length ? "|" : "");
   return (
     <>
       <defs>
@@ -390,7 +411,7 @@ function Website({ tick, still }: { tick: number; still: boolean }) {
   );
 }
 
-type Art = (p: { tick: number; still: boolean }) => ReactNode;
+type Art = (p: { tick: number; still: boolean; moving: boolean }) => ReactNode;
 
 /** Per problem: the card's colour wash, its corner glow, the label colour and the drawing. Keyed by Problem.screen. */
 export const SCENES: Record<string, { tint: string; glow: string; tag: string; Art: Art }> = {
@@ -432,7 +453,7 @@ export function ProblemScene({ screen }: { screen: string }) {
             <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor={ROCK} floodOpacity=".16" />
           </filter>
         </defs>
-        <Art tick={tick} still={reduced} />
+        <Art tick={tick} still={reduced} moving={!still} />
       </svg>
     </div>
   );
