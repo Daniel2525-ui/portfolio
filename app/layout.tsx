@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "./site-url";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "./motion-bits";
@@ -14,6 +15,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Wisdom Builds — Software for businesses",
   description:
     "Wisdom Builds makes websites and online systems that make your business easier to run. Based in Cabadbaran City, Philippines.",
