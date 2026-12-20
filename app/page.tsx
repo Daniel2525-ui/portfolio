@@ -446,13 +446,7 @@ export default function Home() {
             </p>
             {/* For anything the list doesn't cover. */}
             <div className="mt-2 flex w-full max-w-[360px] items-center gap-3.5 rounded-2xl bg-rock p-4 text-rock-text">
-              <Image
-                src="/daniel.png"
-                alt=""
-                width={48}
-                height={48}
-                className="size-12 shrink-0 rounded-full object-cover ring-2 ring-white/20"
-              />
+              <BrandMark className="size-12 shrink-0" />
               <div className="flex flex-col">
                 <p className="font-semibold text-white">Still wondering about something?</p>
                 <a
