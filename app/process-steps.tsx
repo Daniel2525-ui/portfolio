@@ -1,24 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useMotionValueEvent, useScroll, type MotionStyle } from "motion/react";
 import { useRef, useState } from "react";
+import { BrandMark } from "./brand-mark";
 import { useReducedMotion } from "./use-motion";
 
 // A small picture of what each step looks like for the owner. Sample text, decorative.
 const bubble = "rounded-[12px] px-2.5 py-1.5 text-[12px] leading-snug";
-// One chat line: the client ("C") on the left, me with my photo on the right.
+// One chat line: the client ("C") on the left, me with the Wisdom Builds logo on the right.
 function ChatRow({ me, text }: { me: boolean; text: string }) {
   return (
     <div className={`flex items-end gap-1.5 ${me ? "flex-row-reverse" : ""}`}>
       {me ? (
-        <Image
-          src="/daniel.png"
-          alt=""
-          width={22}
-          height={22}
-          className="size-[22px] shrink-0 rounded-full object-cover"
-        />
+        <BrandMark className="size-[22px] shrink-0" />
       ) : (
         <span className="flex size-[22px] shrink-0 items-center justify-center rounded-full bg-[#fde68a] text-[11px] font-extrabold text-ink">
           C
