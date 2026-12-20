@@ -40,7 +40,7 @@ const PROJECTS = [
     name: "Domicilio de Villanueva",
     kind: "Heritage guesthouse & event venue · Cabadbaran City",
     url: "https://www.domiciliodevillanueva.com",
-    image: "/work/domicilio.png",
+    image: "/work/domicilio.webp",
     alt: "Domicilio de Villanueva home page",
     before:
       "Guests had to message to ask which dates were free, then send payment screenshots in chat. Staff kept track of requests, payments and walk-ins across conversations.",
