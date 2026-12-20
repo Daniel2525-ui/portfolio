@@ -425,7 +425,8 @@ export function ProblemScene({ screen }: { screen: string }) {
         className="absolute -right-[15%] -bottom-[30%] aspect-square w-[70%] rounded-full opacity-80"
         style={{ background: `radial-gradient(${glow}, transparent 65%)` }}
       />
-      <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMax meet" className="sc-scene sc-in absolute inset-x-0 bottom-0 h-[64%] w-full">
+      {/* Wider than the card, so the scene reads bigger and bleeds off both edges. */}
+      <svg viewBox="0 0 560 300" className="sc-scene sc-in absolute bottom-0 left-1/2 w-[112%] max-w-none -translate-x-1/2">
         <defs>
           <filter id="scene-shadow" x="-20%" y="-20%" width="140%" height="160%">
             <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor={ROCK} floodOpacity=".16" />

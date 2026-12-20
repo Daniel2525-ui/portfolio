@@ -134,10 +134,10 @@ export function ProblemPicker({ problems, inquiryHref }: { problems: Problem[]; 
         </Tabs.List>
       </Tabs.ListContainer>
       {problems.map((p) => (
-        <Tabs.Panel key={p.screen} id={p.screen} className="grid gap-4 p-0 md:grid-cols-2">
+        <Tabs.Panel key={p.screen} id={p.screen} className="grid gap-4 p-0 md:grid-cols-[1.15fr_1fr]">
           {/* The problem, with a small moving picture of it rising from a colour wash at the bottom. */}
           <div
-            className="relative flex min-h-[380px] flex-col gap-3 overflow-hidden rounded-[20px] border border-edge p-6 sm:min-h-[460px] sm:p-8"
+            className="relative flex min-h-[400px] flex-col gap-3 overflow-hidden rounded-[20px] border border-edge p-6 sm:min-h-[460px] sm:p-8"
             style={{ background: `linear-gradient(180deg, var(--color-card) 30%, ${SCENES[p.screen]?.tint ?? "var(--color-card)"} 100%)` }}
           >
             <ProblemScene screen={p.screen} />
