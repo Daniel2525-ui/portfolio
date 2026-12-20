@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./site-url";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Figtree } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "./motion-bits";
 
@@ -14,6 +14,13 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
 });
 
+// Handwriting in the Solutions scenes (ledger and sticky notes).
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Wisdom Builds — Software for businesses",
@@ -23,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} ${bricolage.variable} antialiased`}>
+    <html lang="en" className={`${figtree.variable} ${bricolage.variable} ${caveat.variable} antialiased`}>
       <body>
         <MotionProvider>{children}</MotionProvider>
       </body>

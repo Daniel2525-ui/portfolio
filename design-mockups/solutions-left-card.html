@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Solutions left card scenes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111214;--muted:#55585f;--subtle:#6a6d74;--card:#fff;--page:#eef0f1;--page-deep:#e6e9eb;--edge:#dce0e3;--strata:#cdd2d6;
+  --rock:#17140f;--rock-text:#e6ddd0;--rock-accent:#f3a06c;--accent:#c2410c;--accent-deep:#8a3410;--accent-soft:#fcebe2;
+  --ok:#166534;--ok-soft:#dcfce7;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);color:var(--ink);font-family:Figtree,system-ui,sans-serif;padding:48px 24px 96px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-size:40px;line-height:1.1}
+.note{color:var(--muted);max-width:70ch;line-height:1.6}
+.label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)}
+.display{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;line-height:1.15}
+
+/* Tabs, styled like the live HeroUI ones */
+.tabs{display:flex;gap:4px;background:rgb(17 18 20/.06);border-radius:14px;padding:4px;align-self:flex-start;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;height:40px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.panel{grid-template-columns:1fr}}
+
+/* NEW left card: the problem, drawn */
+.problem{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--edge);background:var(--card);
+  padding:32px;min-height:440px;display:flex;flex-direction:column;gap:12px}
+.problem .quote{position:relative;z-index:1;font-size:28px;max-width:16ch}
+.problem .scene{position:absolute;inset:auto 0 0 0;width:100%;height:60%;z-index:0}
+.problem > p{z-index:1}
+.scene .float{animation:drift 6s ease-in-out infinite}
+.scene .float.d2{animation-delay:-2s}.scene .float.d3{animation-delay:-4s}
+@keyframes drift{50%{transform:translateY(-6px)}}
+.scene-in{animation:scenein .5s ease-out both}
+@keyframes scenein{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.scene .float,.scene-in{animation:none}}
+
+/* Right card, same as live */
+.fix{position:relative;overflow:hidden;border-radius:20px;background:var(--rock);color:var(--rock-text);padding:28px 28px 64px;display:flex;flex-direction:column;gap:20px}
+.fix .head{display:flex;align-items:center;gap:12px}
+.fix .ico{width:40px;height:40px;border-radius:12px;background:var(--accent)}
+.fix .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rock-accent)}
+.fix .t{color:#fff;font-size:26px}
+.win{margin-top:auto;background:var(--card);color:var(--ink);border-radius:16px;overflow:hidden}
+.win .bar{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--page);padding:10px 16px;font-size:12px;font-weight:700;color:var(--muted)}
+.win ul{list-style:none;padding:4px 16px}
+.win li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--page);font-weight:600;font-size:15px}
+.win li:last-child{border:0}
+.pill{border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--page);color:var(--muted)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.look{background:var(--accent-soft);color:var(--accent-deep)}
+.fix a{color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:980px){.grid6{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.grid6{grid-template-columns:1fr}}
+.grid6 .problem{min-height:360px;padding:24px}
+.grid6 .problem .quote{font-size:22px}
+.cap{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}
+section{display:flex;flex-direction:column;gap:16px}
+hr{border:0;border-top:1px solid var(--edge);margin:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Solutions: a scene for every problem</h1>
+  <p class="note">A design mockup, not the live site. The left card shows the problem as a faint line drawing, and the dark card on the right stays the clean answer. Each tab swaps the scene. The drawings use only the site's greys plus one orange touch, so the quote stays the first thing people read. Click the tabs.</p>
+
+  <section>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel">
+      <div class="problem" id="problem"></div>
+      <div class="fix" id="fix"></div>
+    </div>
+  </section>
+
+  <hr>
+  <section>
+    <p class="label">All six scenes</p>
+    <div class="grid6" id="grid"></div>
+  </section>
+</div>
+
+<script>
+// Colours from the site tokens
+const L="#bfc5ca", F="#eef0f1", D="#d6dbdf", A="#c2410c", AS="#fcebe2", T="#7c8087";
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="Figtree" font-size="${o.size||13}" font-weight="${o.w||600}" fill="${o.fill||T}" ${o.anchor?`text-anchor="${o.anchor}"`:""}>${s}</text>`;
+const bubble=(x,y,w,s,cls="float")=>`<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="34" rx="14" fill="${F}" stroke="${L}" stroke-width="1.5"/>${txt(x+14,y+22,s)}</g>`;
+
+const SCENES={
+  // A pile of the same question, unanswered, over a calendar nobody can see
+  Bookings:`
+    <g opacity=".9">${[0,1,2,3,4,5,6].map(c=>[0,1,2,3].map(r=>`<rect x="${24+c*44}" y="${70+r*40}" width="38" height="34" rx="6" fill="none" stroke="${D}" stroke-width="1.5"/>`).join("")).join("")}
+    ${txt(24+3*44+19,70+1*40+23,"?",{anchor:"middle",size:16,fill:L})}${txt(24+5*44+19,70+2*40+23,"?",{anchor:"middle",size:16,fill:L})}${txt(24+1*44+19,70+3*40+23,"?",{anchor:"middle",size:16,fill:L})}</g>
+    ${bubble(250,40,150,"still available?")}
+    ${bubble(300,86,140,"open on Sat?","float d2")}
+    ${bubble(250,132,190,"any slots on the 14th?","float d3")}
+    ${bubble(320,178,130,"how much?")}
+    <g class="float d2"><circle cx="512" cy="58" r="22" fill="${A}"/>${txt(512,64,"23",{anchor:"middle",fill:"#fff",w:700,size:15})}</g>
+    ${txt(486,100,"unread",{size:11,fill:T})}`,
+
+  // A ruled notebook with crossed-out sums and a loose receipt
+  Payments:`
+    <g transform="rotate(-4 200 150)">
+      <rect x="40" y="40" width="300" height="230" rx="8" fill="${F}" stroke="${L}" stroke-width="1.5"/>
+      <line x1="76" y1="40" x2="76" y2="270" stroke="${AS}" stroke-width="2"/>
+      ${[0,1,2,3,4,5].map(i=>`<line x1="40" y1="${78+i*30}" x2="340" y2="${78+i*30}" stroke="${D}" stroke-width="1.2"/>`).join("")}
+      ${txt(88,72,"Santos — 4,500",{fill:T})}${txt(88,102,"Cruz — 2,000 (gcash?)",{fill:T})}
+      ${txt(88,132,"deposit 10k",{fill:T})}<line x1="86" y1="127" x2="168" y2="127" stroke="${A}" stroke-width="2"/>
+      ${txt(176,132,"5k??",{fill:A,w:700})}
+      ${txt(88,162,"Reyes — says paid?",{fill:T})}
+    </g>
+    <g class="float" transform="rotate(7 440 150)">
+      <path d="M380 60h120v150l-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8-10-8-10 8z" fill="#fff" stroke="${L}" stroke-width="1.5"/>
+      ${txt(394,88,"RECEIPT",{size:11,w:700})}
+      ${[0,1,2,3].map(i=>`<line x1="394" y1="${106+i*18}" x2="${470-i*10}" y2="${106+i*18}" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`).join("")}
+    </g>
+    <g class="float d3"><rect x="430" y="210" width="104" height="34" rx="14" fill="${F}" stroke="${L}" stroke-width="1.5"/>${txt(444,232,"already sent!")}</g>`,
+
+  // Sticky notes and a chart with missing bars
+  Dashboard:`
+    <line x1="60" y1="250" x2="330" y2="250" stroke="${L}" stroke-width="1.5"/>
+    ${[[80,90],[130,140],[180,0],[230,60],[280,0]].map(([x,h])=>h?`<rect x="${x}" y="${250-h}" width="34" height="${h}" rx="4" fill="${D}"/>`:`<rect x="${x}" y="190" width="34" height="60" rx="4" fill="none" stroke="${L}" stroke-dasharray="4 4" stroke-width="1.5"/>${txt(x+17,226,"?",{anchor:"middle",size:16,fill:L})}`).join("")}
+    <g class="float" transform="rotate(-6 420 80)"><rect x="370" y="40" width="110" height="90" fill="#fff6c7" stroke="#eadf9e"/>${txt(382,70,"sales this",{fill:"#8a7d3c"})}${txt(382,90,"week??",{fill:"#8a7d3c"})}</g>
+    <g class="float d2" transform="rotate(5 470 190)"><rect x="410" y="150" width="110" height="90" fill="#fff6c7" stroke="#eadf9e"/>${txt(422,180,"ask Mia",{fill:"#8a7d3c"})}${txt(422,200,"for the list",{fill:"#8a7d3c"})}</g>
+    <g class="float d3"><circle cx="350" cy="190" r="20" fill="${AS}"/>${txt(350,197,"?",{anchor:"middle",fill:A,w:700,size:18})}</g>`,
+
+  // A shelf with one empty, flagged slot
+  Inventory:`
+    ${[0,1].map(r=>`<line x1="30" y1="${140+r*110}" x2="530" y2="${140+r*110}" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`).join("")}
+    ${[[40,50],[110,50],[180,50],[250,0],[320,50],[390,50],[460,50]].map(([x,h],i)=>h?`<rect x="${x}" y="${140-h-2}" width="58" height="${h}" rx="5" fill="${F}" stroke="${L}" stroke-width="1.5"/><line x1="${x+29}" y1="${140-h-2}" x2="${x+29}" y2="${140-2}" stroke="${D}" stroke-width="1.5"/>`:`<rect x="${x}" y="88" width="58" height="50" rx="5" fill="none" stroke="${A}" stroke-dasharray="5 4" stroke-width="1.5"/>`).join("")}
+    ${[60,140,300,380,460].map(x=>`<rect x="${x}" y="196" width="50" height="52" rx="5" fill="${F}" stroke="${L}" stroke-width="1.5"/>`).join("")}
+    <rect x="210" y="228" width="50" height="20" rx="5" fill="none" stroke="${L}" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <g class="float"><rect x="238" y="40" width="80" height="28" rx="14" fill="${A}"/>${txt(278,59,"0 left",{anchor:"middle",fill:"#fff",w:700})}</g>`,
+
+  // The same form, stacked, again and again
+  Automations:`
+    ${[0,1,2,3,4].map(i=>`<g transform="translate(${60+i*22} ${40+i*20})"><rect width="200" height="150" rx="8" fill="#fff" stroke="${L}" stroke-width="1.5"/>${txt(16,28,"Daily report",{size:12,w:700})}${[0,1,2].map(j=>`<rect x="16" y="${46+j*28}" width="14" height="14" rx="3" fill="none" stroke="${L}" stroke-width="1.5"/><line x1="40" y1="${53+j*28}" x2="${160-j*20}" y2="${53+j*28}" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`).join("")}</g>`).join("")}
+    <g class="float" fill="none" stroke="${A}" stroke-width="2.5" stroke-linecap="round">
+      <path d="M430 90a50 50 0 1 1-14 56"/><path d="M412 132l4 16 15-6"/>
+    </g>
+    ${txt(424,128,"again",{anchor:"middle",fill:A,w:700,size:14})}
+    ${txt(400,230,"day 214",{size:12})}`,
+
+  // An outdated page nobody can find
+  "Your website":`
+    <rect x="40" y="30" width="330" height="220" rx="10" fill="#fff" stroke="${L}" stroke-width="1.5"/>
+    <line x1="40" y1="58" x2="370" y2="58" stroke="${D}" stroke-width="1.5"/>
+    ${[56,70,84].map(x=>`<circle cx="${x}" cy="44" r="4" fill="${D}"/>`).join("")}
+    <rect x="62" y="78" width="120" height="90" fill="${F}" stroke="${L}" stroke-width="1.5"/>
+    <path d="M62 78l120 90M182 78L62 168" stroke="${L}" stroke-width="1.5"/>
+    ${txt(200,100,"UNDER CONSTRUCTION",{size:11,w:700,fill:A})}
+    ${[0,1,2].map(i=>`<line x1="200" y1="${120+i*18}" x2="${340-i*30}" y2="${120+i*18}" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`).join("")}
+    ${txt(62,200,"Best viewed in 800×600",{size:11})}${txt(62,222,"© 2014",{size:11})}
+    <g class="float"><rect x="330" y="150" width="200" height="40" rx="20" fill="#fff" stroke="${L}" stroke-width="1.5"/>
+      <circle cx="352" cy="170" r="7" fill="none" stroke="${T}" stroke-width="2"/><line x1="357" y1="175" x2="362" y2="180" stroke="${T}" stroke-width="2"/>
+      ${txt(372,175,"your business near me")}</g>
+    <g class="float d2">${txt(430,215,"no results",{anchor:"middle",fill:A,w:700})}</g>`
+};
+
+const DATA=[
+ ["Bookings","Customers message you just to ask what’s available.","A page that’s always up to date, where they check and pay on their own.",[["Sat, Dec 12","Open"],["Sun, Dec 13","Reserved"],["Mon, Dec 14","Open"]]],
+ ["Payments","Payments live in chat threads, notebooks or spreadsheets.","Every payment recorded automatically and matched to the right customer.",[["Santos family · ₱4,500","Paid"],["R. Cruz · ₱2,000","Checking"],["Event deposit · ₱10,000","Paid"]]],
+ ["Dashboard","You can’t easily see how the business is doing.","One dashboard with sales, schedules and customers, on your phone or computer.",[["Sales this week","Up"],["Reservations today","6"],["Repeat customers","12"]]],
+ ["Inventory","Stock runs out before anyone notices.","Inventory that updates with every sale and warns you when it’s low.",[["Sweet corn cups","8 left"],["Butter","Low"],["Cheese powder","OK"]]],
+ ["Automations","Your team repeats the same steps by hand every day.","Routine work handled by the system, so people can focus on customers.",[["Daily report","Automatic"],["Receipts","Automatic"],["Reminders","Automatic"]]],
+ ["Your website","Your business is hard to find or looks outdated online.","A fast, professional website that works on any phone.",[["Works on phones","Yes"],["Shows on Google","Yes"],["Your own web address","Yes"]]],
+];
+const GOOD=["Open","Paid","Up","OK","Automatic","Yes"],LOOK=["Checking","Low","8 left"];
+const tone=s=>GOOD.includes(s)?"ok":LOOK.includes(s)?"look":"";
+const problemHTML=([name,q])=>`<p class="label">Sounds familiar?</p><p class="display quote">“${q}”</p>
+  <svg class="scene scene-in" viewBox="0 0 560 280" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[name]}</svg>`;
+const fixHTML=([name,,fix,ex])=>`<div class="head"><span class="ico"></span><p class="k">The fix</p></div>
+  <p class="display t">${fix}</p>
+  <div class="win"><div class="bar">● ● ● &nbsp;${name}<span style="margin-left:auto;font-weight:600">Example</span></div>
+  <ul>${ex.map(([l,s])=>`<li>${l}<span class="pill ${tone(s)}">${s}</span></li>`).join("")}</ul></div>
+  <a href="#">Need this? Tell me about it →</a>`;
+
+const tabs=document.getElementById("tabs");
+function pick(i){
+  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-selected",i===j));
+  document.getElementById("problem").innerHTML=problemHTML(DATA[i]);
+  document.getElementById("fix").innerHTML=fixHTML(DATA[i]);
+}
+DATA.forEach((d,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=d[0];b.onclick=()=>pick(i);tabs.append(b)});
+pick(0);
+document.getElementById("grid").innerHTML=DATA.map(d=>`<div><div class="problem">${problemHTML(d)}</div><p class="cap"><b>${d[0]}:</b> ${{
+  Bookings:"a pile of the same “still available?” messages over a calendar nobody can see.",
+  Payments:"a ruled notebook with crossed-out sums, a loose receipt and an “already sent!”.",
+  Dashboard:"sticky notes and a sales chart with missing bars.",
+  Inventory:"a shelf with one empty slot, flagged “0 left”.",
+  Automations:"the same daily report form, stacked again and again.",
+  "Your website":"an outdated page and a search that finds nothing."
+}[d[0]]}</p></div>`).join("");
+</script>
+</body>

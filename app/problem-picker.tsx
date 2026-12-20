@@ -1,6 +1,7 @@
 "use client";
 
 import { Tabs } from "@heroui/react";
+import { ProblemScene, SCENES } from "./problem-scenes";
 
 type Problem = { problem: string; fix: string; icon: string; screen: string; example: [string, string][] };
 
@@ -134,9 +135,21 @@ export function ProblemPicker({ problems, inquiryHref }: { problems: Problem[]; 
       </Tabs.ListContainer>
       {problems.map((p) => (
         <Tabs.Panel key={p.screen} id={p.screen} className="grid gap-4 p-0 md:grid-cols-2">
-          <div className="flex flex-col justify-center gap-3 rounded-[20px] border border-edge bg-card p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-subtle">Sounds familiar?</p>
-            <p className="fade-in font-display text-2xl font-bold leading-tight text-ink sm:text-[28px]">“{p.problem}”</p>
+          {/* The problem, with a small moving picture of it rising from a colour wash at the bottom. */}
+          <div
+            className="relative flex min-h-[380px] flex-col gap-3 overflow-hidden rounded-[20px] border border-edge p-6 sm:min-h-[460px] sm:p-8"
+            style={{ background: `linear-gradient(180deg, var(--color-card) 30%, ${SCENES[p.screen]?.tint ?? "var(--color-card)"} 100%)` }}
+          >
+            <ProblemScene screen={p.screen} />
+            <p
+              className="relative text-xs font-bold uppercase tracking-[0.1em] text-subtle"
+              style={{ color: SCENES[p.screen]?.tag }}
+            >
+              Sounds familiar?
+            </p>
+            <p className="fade-in relative max-w-[16ch] font-display text-2xl font-bold leading-tight text-ink sm:text-[28px]">
+              “{p.problem}”
+            </p>
           </div>
           <Fix problem={p} className="flex" inquiryHref={inquiryHref} />
         </Tabs.Panel>
