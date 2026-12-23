@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
 import { CONTACT_EMAIL } from "./contact-email";
 import { EMAIL_LOGO_PNG_BASE64 } from "./email-logo";
+import { allowSend } from "./send-limit";
 import { inquiryEmail, LOGO_CID } from "./inquiry-email";
 
 const LIMITS = { name: 120, business: 120, kind: 40, kindOther: 80, task: 2000, email: 200, phone: 40 };
@@ -27,6 +29,12 @@ export async function sendInquiry(form: FormData): Promise<InquiryResult> {
   }
   if (v.phone && v.phone.replace(/\D/g, "").length < 7) {
     return { ok: false, error: "That phone number doesn’t look right." };
+  }
+
+  // Vercel sets this header itself, so visitors can't fake it there.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (!allowSend(ip, Date.now())) {
+    return { ok: false, error: "That’s a lot of messages in a short time." };
   }
 
   const key = process.env.RESEND_API_KEY;

@@ -6,8 +6,8 @@ import { useOnScreen, usePausedMotion, useReducedMotion } from "./use-motion";
 // Shared pieces for the drawn scenes outside Solutions (work, steps, questions, contact).
 // Motion lives in globals.css (the sc-*, fx-* and lv-* classes).
 
-export const ACCENT = "#c2410c";
-export const ROCK = "#17140f";
+export const ACCENT = "var(--color-accent)";
+export const ROCK = "var(--color-rock)";
 export const MUTED = "#6a6d74";
 export const SHADOW = "url(#kit-shadow)";
 
@@ -28,7 +28,7 @@ export function T({
   children,
   size = 13,
   w = 600,
-  fill = "#111214",
+  fill = "var(--color-ink)",
   anchor,
   hand,
 }: {
@@ -77,7 +77,7 @@ export function Bubble({ x, y, text, me, delay = 0, dark = ROCK }: { x: number; 
   return (
     <g className="sc-pop" style={at(delay)}>
       <Box x={left} y={y} w={w} h={32} r={14} fill={me ? dark : "#fff"} lift />
-      <T x={left + 13} y={y + 21} fill={me ? "#e6ddd0" : "#111214"}>
+      <T x={left + 13} y={y + 21} fill={me ? "var(--color-rock-text)" : "var(--color-ink)"}>
         {text}
       </T>
     </g>

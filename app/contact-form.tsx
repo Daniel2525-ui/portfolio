@@ -79,21 +79,21 @@ export function ContactForm({ email, children }: { email: string; children: Reac
         <div className="grid gap-5 @md:grid-cols-2">
           <TextField isRequired name="name" autoComplete="name">
             <Label>Your name</Label>
-            <Input placeholder="e.g. Maria Santos" />
+            <Input className="h-11" placeholder="e.g. Maria Santos" />
             <FieldError />
           </TextField>
           <TextField isRequired name="business" autoComplete="organization">
             <Label>Business name</Label>
-            <Input placeholder="e.g. Lola’s Bakeshop" />
+            <Input className="h-11" placeholder="e.g. Lola’s Bakeshop" />
             <FieldError />
           </TextField>
         </div>
 
         <RadioGroup name="kind" value={kind} onChange={pickKind} orientation="horizontal" className="flex flex-col gap-2">
           <Label>What kind of business?</Label>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="flex flex-wrap gap-x-5">
             {KINDS.map((k) => (
-              <Radio key={k} value={k} className="group">
+              <Radio key={k} value={k} className="group min-h-11 justify-center">
                 <Radio.Content>
                   <Radio.Control className="size-5 border-2 border-subtle group-data-[selected]:border-accent">
                     <Radio.Indicator />
@@ -108,7 +108,7 @@ export function ContactForm({ email, children }: { email: string; children: Reac
         {kind === "Other" && (
           <TextField isRequired name="kindOther" className="-mt-2">
             <Label>What kind of business is it?</Label>
-            <Input placeholder="e.g. Car wash" />
+            <Input className="h-11" placeholder="e.g. Car wash" />
             <FieldError />
           </TextField>
         )}
@@ -121,19 +121,24 @@ export function ContactForm({ email, children }: { email: string; children: Reac
 
         <div role="group" aria-label="How to reach you" aria-describedby="reach-hint" className="flex flex-col gap-2">
           <div className="grid gap-5 @md:grid-cols-2">
-            {/* Email is required only while there is no phone number. */}
-            <TextField isRequired={!phone.trim()} name="email" type="email" autoComplete="email">
+            {/* Not marked required, because a phone number will do instead. */}
+            <TextField
+              name="email"
+              type="email"
+              autoComplete="email"
+              validate={(v) => (v.trim() || phone.trim() ? null : "Add an email or a phone number.")}
+            >
               <Label>Email</Label>
-              <Input />
+              <Input className="h-11" />
               <FieldError />
             </TextField>
             <TextField name="phone" type="tel" autoComplete="tel" value={phone} onChange={setPhone}>
               <Label>Phone number</Label>
-              <Input />
+              <Input className="h-11" />
             </TextField>
           </div>
           <p id="reach-hint" className="text-xs text-muted">
-            Fill in at least one, so I can reply.
+            An email or a phone number is enough.
           </p>
         </div>
 

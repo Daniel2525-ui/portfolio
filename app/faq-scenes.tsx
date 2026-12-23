@@ -37,12 +37,12 @@ const ART: Record<FaqSceneName, { glow: string; art: ReactNode }> = {
     glow: "#facc15",
     art: (
       <>
-        <Box x={34} y={44} w={252} h={60} r={14} fill="#2a251d" />
-        <T x={160} y={80} size={15} w={700} fill="#bdb3a4" anchor="middle">
+        <Box x={34} y={44} w={252} h={60} r={14} fill="var(--color-rock-raised)" />
+        <T x={160} y={80} size={15} w={700} fill="var(--color-rock-muted)" anchor="middle">
           Real-time availability sync
         </T>
         <path className="lv-strike" d="M58 76H262" pathLength={120} stroke={ACCENT} strokeWidth="3" strokeLinecap="round" />
-        <path className="sc-bob" d="M160 114v20m-8-8 8 8 8-8" stroke="#f3a06c" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path className="sc-bob" d="M160 114v20m-8-8 8 8 8-8" stroke="var(--color-rock-accent)" strokeWidth="3" fill="none" strokeLinecap="round" />
         <g className="fx-hit">
           <Box x={34} y={146} w={252} h={58} r={14} lift />
           <T x={160} y={181} size={15} w={800} anchor="middle">
@@ -79,7 +79,7 @@ const ART: Record<FaqSceneName, { glow: string; art: ReactNode }> = {
       <>
         <Box x={46} y={60} w={170} h={140} r={14} lift />
         {[0, 1, 2].map((i) => (
-          <circle key={i} cx={62 + i * 12} cy="76" r="4" fill="#cdd2d6" />
+          <circle key={i} cx={62 + i * 12} cy="76" r="4" fill="var(--color-strata)" />
         ))}
         <Box x={60} y={92} w={142} h={42} r={9} fill="#1e4f8a" />
         <T x={131} y={118} w={800} fill="#fff" anchor="middle">
@@ -88,11 +88,11 @@ const ART: Record<FaqSceneName, { glow: string; art: ReactNode }> = {
         <T x={62} y={160} size={12} fill={MUTED}>
           Runs under
         </T>
-        <T x={62} y={180} size={15} w={800} fill="#166534">
+        <T x={62} y={180} size={15} w={800} fill="var(--color-ok)">
           Your name ✓
         </T>
         <g className="sc-sway">
-          <path d="M240 84v28" stroke="#bdb3a4" strokeWidth="3" />
+          <path d="M240 84v28" stroke="var(--color-rock-muted)" strokeWidth="3" />
           <g fill="none" stroke="#f6c04e" strokeWidth="9">
             <circle cx="240" cy="130" r="17" />
             <path d="M240 147v52M240 180h16M240 196h13" />

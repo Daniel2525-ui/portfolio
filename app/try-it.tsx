@@ -268,10 +268,11 @@ export function TryIt() {
                         type="button"
                         disabled={isFull}
                         aria-pressed={picked === i}
-                        aria-label={`${d.name}, ${MONTH} ${d.date}${isFull ? ", full" : ""}`}
+                        // Starts with the visible text, so voice control finds it.
+                        aria-label={`${isFull ? "Full" : d.name.slice(0, 3)} ${d.date} ${MONTH}`}
                         onClick={() => setPicked(i)}
                       >
-                        {isFull ? "Full" : d.name.slice(0, 3)}
+                        {isFull ? "Full" : d.name.slice(0, 3)}{" "}
                         <span>{d.date}</span>
                       </button>
                     );
@@ -334,7 +335,7 @@ export function TryIt() {
             </>
           )}
           <svg ref={finger} aria-hidden="true" viewBox="0 0 24 24" className="finger" style={{ opacity: playing && demo.step < 4 ? 1 : 0 }}>
-            <path d="M8.5 12V4.7a1.7 1.7 0 0 1 3.4 0V10l5.6 1.2a2.4 2.4 0 0 1 1.9 2.7l-.8 5a3 3 0 0 1-3 2.6h-3.5a3.5 3.5 0 0 1-2.8-1.4L5 14.9a1.6 1.6 0 0 1 2.5-2z" fill="#fff" stroke="#17140f" strokeWidth="1.4" strokeLinejoin="round"/>
+            <path d="M8.5 12V4.7a1.7 1.7 0 0 1 3.4 0V10l5.6 1.2a2.4 2.4 0 0 1 1.9 2.7l-.8 5a3 3 0 0 1-3 2.6h-3.5a3.5 3.5 0 0 1-2.8-1.4L5 14.9a1.6 1.6 0 0 1 2.5-2z" fill="#fff" stroke="var(--color-rock)" strokeWidth="1.4" strokeLinejoin="round"/>
           </svg>
           <p className="tip" aria-hidden="true">
             <svg viewBox="0 0 34 40" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

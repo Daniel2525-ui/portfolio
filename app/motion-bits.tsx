@@ -4,27 +4,24 @@ import { MotionConfig, motion, useScroll, useSpring, useTransform } from "motion
 import { useRef, type ReactNode } from "react";
 import { useReducedMotion } from "./use-motion";
 
-const spring = { type: "spring", stiffness: 260, damping: 22 } as const;
-
 /** Site-wide: Motion skips movement (keeps fades) for visitors who ask their device for less motion. */
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
-/** Hero headline: each word springs up into place, one after another. Words from `accentFrom` on are orange. */
+/** Hero headline: each word springs up into place, one after another. Words from `accentFrom` on are orange.
+ *  Plain CSS, so it shows without waiting for scripts. */
 export function Headline({ words, accentFrom, className }: { words: string[]; accentFrom: number; className: string }) {
   return (
     <h2 className={className}>
       {words.map((word, i) => (
         <span key={word}>
-          <motion.span
-            className={`inline-block ${i >= accentFrom ? "text-accent" : ""}`}
-            initial={{ opacity: 0, y: 40, rotate: 4 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
-            transition={{ ...spring, delay: 0.05 + i * 0.07 }}
+          <span
+            className={`headline-word inline-block ${i >= accentFrom ? "text-accent" : ""}`}
+            style={{ animationDelay: `${0.05 + i * 0.07}s` }}
           >
             {word}
-          </motion.span>{" "}
+          </span>{" "}
         </span>
       ))}
     </h2>

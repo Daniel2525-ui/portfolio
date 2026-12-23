@@ -23,18 +23,9 @@ const PHONE: string = ""; // e.g. "0912 345 6789"
 const MESSENGER_URL: string = ""; // e.g. "https://m.me/yourpage"
 const FACEBOOK_URL: string = "https://www.facebook.com/erledaniel.sudario"; // e.g. "https://www.facebook.com/yourname"
 
-// Client quotes. The one below is a SAMPLE so you can see the layout: it shows a visible
-// "Sample review" tag. Replace it with the owner's real words (and set sample: false) before you deploy.
-// Empty the list to hide the section.
-const TESTIMONIALS: { quote: string; name: string; role: string; sample: boolean }[] = [
-  {
-    quote:
-      "Guests can now see which dates are open and send their payment without messaging us first. Our staff handle everything from one inbox, and we stopped losing track of requests.",
-    name: "[Owner’s name]",
-    role: "Owner, Domicilio de Villanueva",
-    sample: true,
-  },
-];
+// Client quotes, in the owner's real words. The section stays hidden while this list is empty.
+// Example: { quote: "…", name: "Full name", role: "Owner, Domicilio de Villanueva" }
+const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
 
 // `result` is optional: add a real number from the owner (e.g. "Messages about open slots dropped by half")
 // and it shows as a highlighted line. Leave it "" until you have one.
@@ -209,7 +200,7 @@ const HEADLINE = ["Software", "that", "gives", "you", "your", "time", "back."];
 
 // The rock-layer motif (a solid foundation): wavy rock layers, the lowest one in the accent color.
 // The lines are drawn wider than their box so they can glide in once (the `glide` class in globals.css).
-function Strata({ className, layers, base = "#c2410c" }: { className?: string; layers: string[]; base?: string }) {
+function Strata({ className, layers, base = "var(--color-accent)" }: { className?: string; layers: string[]; base?: string }) {
   return (
     <div aria-hidden="true" className={`overflow-hidden ${className ?? ""}`}>
       <svg viewBox="0 0 400 90" preserveAspectRatio="none" className="glide h-full w-[133%] max-w-none">
@@ -389,11 +380,6 @@ export default function Home() {
             {TESTIMONIALS.map((t) => (
               <figure key={t.name} className={`${washCard} grid items-end @2xl:grid-cols-[1.35fr_1fr]`} style={wash("#fbd9b5")}>
                 <div className="flex flex-col gap-4 self-center p-6 pb-0 sm:p-9">
-                  {t.sample && (
-                    <span className="self-start rounded-full border border-dashed border-accent-ink px-2.5 py-0.5 text-xs font-semibold text-accent-ink">
-                      Sample review — replace before publishing
-                    </span>
-                  )}
                   <blockquote className="font-display text-2xl font-bold leading-[1.27] tracking-[-0.02em] text-ink sm:text-[25px]">
                     “{t.quote}”
                   </blockquote>
@@ -445,7 +431,7 @@ export default function Home() {
           id="contact"
           className="on-accent reveal @container relative scroll-mt-24 overflow-hidden rounded-3xl bg-accent px-5 pb-28 pt-12 text-white sm:px-12 sm:pt-14"
         >
-          <Strata className="absolute inset-x-0 bottom-0 h-24" layers={["#ffffff2e", "#ffffff42"]} base="#17140f" />
+          <Strata className="absolute inset-x-0 bottom-0 h-24" layers={["#ffffff2e", "#ffffff42"]} base="var(--color-rock)" />
           <ContactForm email={CONTACT_EMAIL}>
             <div className="relative flex flex-col items-start gap-4">
               <h2 className="relative font-display text-[34px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[44px]">
@@ -507,7 +493,7 @@ export default function Home() {
                   <li>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9"
+                      className="inline-flex min-h-11 items-center hover:text-accent-ink"
                     >
                       Email
                     </a>
@@ -516,7 +502,7 @@ export default function Home() {
                     <li>
                       <a
                         href={MESSENGER_URL}
-                        className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9"
+                        className="inline-flex min-h-11 items-center hover:text-accent-ink"
                       >
                         Messenger
                       </a>
@@ -526,7 +512,7 @@ export default function Home() {
                     <li>
                       <a
                         href={`tel:${PHONE.replace(/\s/g, "")}`}
-                        className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9"
+                        className="inline-flex min-h-11 items-center hover:text-accent-ink"
                       >
                         {PHONE}
                       </a>
@@ -538,14 +524,14 @@ export default function Home() {
                         href={FACEBOOK_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9"
+                        className="inline-flex min-h-11 items-center hover:text-accent-ink"
                       >
                         Facebook ↗
                       </a>
                     </li>
                   )}
                   <li>
-                    <a href={GITHUB_URL} className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9">
+                    <a href={GITHUB_URL} className="inline-flex min-h-11 items-center hover:text-accent-ink">
                       GitHub ↗
                     </a>
                   </li>
@@ -561,7 +547,7 @@ export default function Home() {
                     ["#faq", "Questions"],
                   ].map(([href, label]) => (
                     <li key={href}>
-                      <a href={href} className="inline-flex min-h-11 items-center hover:text-accent-ink sm:min-h-9">
+                      <a href={href} className="inline-flex min-h-11 items-center hover:text-accent-ink">
                         {label}
                       </a>
                     </li>

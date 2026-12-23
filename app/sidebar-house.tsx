@@ -17,7 +17,7 @@ export function SidebarHouse({ step }: { step: number }) {
     >
       <defs>
         <linearGradient id="sidehouse-dusk" x2="0" y2="1">
-          <stop stopColor="#17140f" />
+          <stop stopColor="var(--color-rock)" />
           <stop offset=".55" stopColor="#7d3414" />
           <stop offset="1" stopColor="#f08a4b" />
         </linearGradient>
@@ -74,8 +74,8 @@ export function SidebarHouse({ step }: { step: number }) {
       <g className={part(3)}>
         <path d="M262 88h20v44h-20z" fill="#94401c" />
         <path d="M258 82h28v9h-28z" fill="#6e2a0a" />
-        <path d="M86 164 210 84l124 80z" fill="#c2410c" />
-        <path d="M86 164 210 84l124 80h-22L210 99 108 164z" fill="#8a3410" />
+        <path d="M86 164 210 84l124 80z" fill="var(--color-accent)" />
+        <path d="M86 164 210 84l124 80h-22L210 99 108 164z" fill="var(--color-accent-deep)" />
       </g>
       {/* FAQ: door and steps */}
       <g className={part(4)}>
@@ -93,7 +93,7 @@ export function SidebarHouse({ step }: { step: number }) {
         </g>
         <path d="M336 262v66" stroke="#5b2e17" strokeWidth="4" />
         <rect x="308" y="258" width="58" height="28" rx="6" fill="#fff" />
-        <text x="337" y="277" textAnchor="middle" fontSize="15" fontWeight="800" fill="#166534">
+        <text x="337" y="277" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--color-ok)">
           Open
         </text>
       </g>

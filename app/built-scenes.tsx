@@ -63,7 +63,7 @@ export function PosScene() {
         </g>
         <g className="sc-bob" style={at(-2)}>
           <Box x={262} y={148} w={148} h={66} r={14} fill={ROCK} lift />
-          <T x={278} y={174} size={12} w={700} fill="#bdb3a4">
+          <T x={278} y={174} size={12} w={700} fill="var(--color-rock-muted)">
             Top seller today
           </T>
           <T x={278} y={199} size={18} w={800} fill="#fff">
@@ -104,8 +104,8 @@ export function AttendanceScene() {
           </g>
         ))}
         <rect className="lv-scan" x="60" y="78" width="116" height="4" rx="2" fill={ACCENT} />
-        <Box x={64} y={194} w={108} h={30} r={15} fill="#dcfce7" />
-        <T x={118} y={214} size={12} w={800} fill="#166534" anchor="middle">
+        <Box x={64} y={194} w={108} h={30} r={15} fill="var(--color-ok-soft)" />
+        <T x={118} y={214} size={12} w={800} fill="var(--color-ok)" anchor="middle">
           Checked in ✓
         </T>
         <Box x={222} y={24} w={186} h={70} r={14} lift />
@@ -165,7 +165,7 @@ export function HouseScene({ className }: { className?: string }) {
       <g className="sc-sway">
         <path d="M320 250v18" stroke="#4f2a15" strokeWidth="3" />
         <Box x={290} y={268} w={62} h={34} r={8} lift />
-        <T x={321} y={290} size={14} w={800} fill="#166534" anchor="middle">
+        <T x={321} y={290} size={14} w={800} fill="var(--color-ok)" anchor="middle">
           Open
         </T>
       </g>

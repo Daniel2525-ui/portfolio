@@ -6,7 +6,7 @@ import { useStill } from "./scene-kit";
 import { BeforeScene, FEATURE_SCREENS } from "./work-screens";
 
 const toggle =
-  "h-10 rounded-[10px] bg-transparent px-5 text-[15px] font-bold text-rock-muted hover:text-white data-[selected=true]:bg-rock-accent data-[selected=true]:text-rock data-[selected=true]:hover:text-rock";
+  "h-11 rounded-[10px] bg-transparent px-5 text-[15px] font-bold text-rock-muted hover:text-white data-[selected=true]:bg-rock-accent data-[selected=true]:text-rock data-[selected=true]:hover:text-rock";
 
 /** One switch between how the business ran before and how it runs now, each with a picture. Starts on "After",
  *  where the features take turns on screen until the visitor picks one. */

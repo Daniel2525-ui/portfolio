@@ -16,6 +16,7 @@
   --focus: #c2410c;
   --field-background: #f4f5f6;
   --radius: 0.75rem;
+  --danger: #dc2626; /* HeroUI's red is too light for small error text on white. */
 }
 
 @theme inline {
@@ -99,6 +100,13 @@ h3 {
   }
 }
 
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(4deg);
+  }
+}
+
 @keyframes glide {
   from {
     transform: translateX(-25%);
@@ -118,8 +126,12 @@ h3 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .headline-word {
+    animation: word 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
   .intro {
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
   }
 
   .fade-in {
@@ -372,6 +384,28 @@ h3 {
   .lv-strike { animation: lv-strike 5s ease-in-out infinite; }
   .lv-scan { animation: lv-scan 2.6s ease-in-out infinite alternate; }
   .lv-plane { animation: lv-plane 1.5s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both; }
+}
+
+/* The arrows on the Solutions tabs: a full-size tap area around HeroUI's 16px icon. */
+.tabs__list-container > .tabs__list-container__scroll-prev,
+.tabs__list-container > .tabs__list-container__scroll-next {
+  width: 44px;
+  height: 44px;
+  padding-inline: 4px;
+  inset-inline: 0 auto;
+  justify-content: flex-start;
+}
+.tabs__list-container > .tabs__list-container__scroll-next {
+  inset-inline: auto 0;
+  justify-content: flex-end;
+}
+
+/* Sidebar links are as tall as the screen allows with the house still clear below them. */
+.sidenav a {
+  min-height: 32px;
+  @media (740px <= height <= 800px) { min-height: 44px; }
+  @media (800px < height < 940px) { min-height: 36px; }
+  @media (height >= 940px) { min-height: 44px; }
 }
 
 /* Sidebar house: a part drops in for each section reached; the lights come on at the last one. */

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { BrandMark } from "./brand-mark";
+import { MotionToggle } from "./motion-toggle";
 import { SidebarHouse } from "./sidebar-house";
 
 const SECTIONS = [
@@ -44,7 +45,7 @@ export function SectionNav() {
 
   return (
     <>
-      <nav aria-label="Sections" className="relative z-10 hidden flex-col lg:flex">
+      <nav aria-label="Sections" className="sidenav relative z-10 hidden flex-col lg:flex">
         {SECTIONS.map(({ id, label, note }, i) => {
           const current = i === step;
           return (
@@ -52,7 +53,7 @@ export function SectionNav() {
               key={id}
               href={`#${id}`}
               aria-current={current ? "true" : undefined}
-              className={`group flex min-h-8 items-center gap-4 text-[17px] font-bold transition-colors [@media(min-height:801px)]:min-h-9 ${
+              className={`group flex items-center gap-4 text-[17px] font-bold transition-colors ${
                 current ? "text-white" : "text-rock-muted hover:text-white"
               }`}
             >
@@ -77,6 +78,7 @@ export function SectionNav() {
         })}
       </nav>
       <SidebarHouse step={step} />
+      <MotionToggle tone="light" className="absolute bottom-2 right-6 z-10 hidden lg:inline-flex" />
     </>
   );
 }
@@ -96,23 +98,23 @@ export function MobileSectionNav() {
 
   return (
     <nav aria-label="Sections" className="sticky top-0 z-30 lg:hidden">
-      <div className="relative flex min-h-16 items-center gap-3 border-b border-rock-raised bg-rock px-5 text-rock-text sm:px-8">
-        <a href="#about" onClick={() => setOpen(false)} className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="@container relative flex min-h-16 items-center gap-3 border-b border-rock-raised bg-rock px-5 text-rock-text sm:px-8">
+        <a href="#about" onClick={() => setOpen(false)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3">
           <BrandMark className="size-9 shrink-0" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="text-[15px] font-bold text-white">Wisdom Builds</span>
+            <span className="truncate text-[15px] font-bold text-white">Wisdom Builds</span>
             <span className="truncate text-xs font-semibold text-rock-muted">By wisdom a house is built</span>
           </span>
         </a>
         <button
           type="button"
-          aria-label="Menu"
+          aria-label={`${currentLabel}, menu`}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
-          className="-mr-2 flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-white transition-colors hover:bg-white/5"
+          className="-mr-2 flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl px-3 text-white transition-colors hover:bg-white/5"
         >
-          <span aria-hidden="true" className="hidden text-xs font-bold uppercase tracking-[0.08em] text-rock-accent min-[380px]:inline">
+          <span aria-hidden="true" className="hidden text-xs font-bold uppercase tracking-[0.08em] text-rock-accent @min-[21rem]:inline">
             {currentLabel}
           </span>
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -162,6 +164,9 @@ export function MobileSectionNav() {
                   </li>
                 );
               })}
+              <li>
+                <MotionToggle tone="light" className="px-3" />
+              </li>
             </motion.ul>
           </>
         )}

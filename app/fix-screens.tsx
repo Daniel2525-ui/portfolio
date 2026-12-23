@@ -124,8 +124,8 @@ const SCREENS: Record<string, { top: string; Body: Screen }> = {
         <svg viewBox="0 0 300 92" preserveAspectRatio="none" className="mt-2 h-[92px] w-full" aria-hidden="true">
           <defs>
             <linearGradient id="fx-area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#c2410c" stopOpacity=".25" />
-              <stop offset="1" stopColor="#c2410c" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--color-accent)" stopOpacity=".25" />
+              <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path className="fx-area" d="M0 78 L50 66 L100 70 L150 48 L200 52 L250 28 L300 14 L300 92 L0 92Z" fill="url(#fx-area)" />
@@ -133,7 +133,7 @@ const SCREENS: Record<string, { top: string; Body: Screen }> = {
             className="fx-draw"
             d="M0 78 L50 66 L100 70 L150 48 L200 52 L250 28 L300 14"
             fill="none"
-            stroke="#c2410c"
+            stroke="var(--color-accent)"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -230,7 +230,7 @@ const SCREENS: Record<string, { top: string; Body: Screen }> = {
         </div>
         <div className="mt-2.5 flex items-center gap-3">
           <svg viewBox="0 0 54 54" className="size-[54px] -rotate-90" aria-hidden="true">
-            <circle cx="27" cy="27" r="22" fill="none" stroke="#eef0f1" strokeWidth="6" />
+            <circle cx="27" cy="27" r="22" fill="none" stroke="var(--color-page)" strokeWidth="6" />
             <circle className="fx-ring" cx="27" cy="27" r="22" fill="none" stroke="#22c55e" strokeWidth="6" strokeLinecap="round" />
           </svg>
           <div className="text-[13px] font-semibold leading-snug text-muted">

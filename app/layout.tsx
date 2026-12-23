@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   title: "Wisdom Builds — Software for businesses",
   description:
     "Wisdom Builds makes websites and online systems that make your business easier to run. Based in Cabadbaran City, Philippines.",
+  // The picture is app/opengraph-image.png.
+  openGraph: { type: "website", siteName: "Wisdom Builds", url: "/" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

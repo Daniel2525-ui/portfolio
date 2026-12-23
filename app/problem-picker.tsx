@@ -78,7 +78,7 @@ function Fix({
           <path d="M0 24 C 70 16, 150 32, 230 22 S 350 14, 400 26" stroke="#3a3228" vectorEffect="non-scaling-stroke" />
           <path
             d="M0 35 C 60 27, 150 42, 240 33 S 350 25, 400 37"
-            stroke="#c2410c"
+            stroke="var(--color-accent)"
             strokeOpacity="0.6"
             vectorEffect="non-scaling-stroke"
           />
@@ -98,7 +98,7 @@ export function ProblemPicker({ problems, inquiryHref }: { problems: Problem[]; 
             <Tabs.Tab
               key={p.screen}
               id={p.screen}
-              className="h-10 gap-2 whitespace-nowrap px-4 text-[15px] font-semibold text-muted aria-selected:text-ink"
+              className="h-11 gap-2 whitespace-nowrap px-4 text-[15px] font-semibold text-muted aria-selected:text-ink"
             >
               <Icon d={p.icon} className="size-4 shrink-0" />
               {p.screen}

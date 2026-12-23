@@ -43,7 +43,7 @@ const PICKED = [12, 13];
 const SPACES: [string, number, number, string][] = [
   ["Unit 1", 2, 4, ACCENT],
   ["Unit 2", 3, 5, "#1e4f8a"],
-  ["Garden Area", 3, 4, "#166534"],
+  ["Garden Area", 3, 4, "var(--color-ok)"],
   ["Conference", 5, 6, "#5b3fb0"],
   ["Photo Shoot", 2, 3, "#8a5a1c"],
 ];
@@ -88,7 +88,7 @@ export const FEATURE_SCREENS: Record<string, { tint: string; screen: ReactNode }
         </div>
         <div className="flex items-center gap-3.5 py-3">
           <svg width="62" height="84" viewBox="0 0 62 84">
-            <rect width="62" height="84" rx="9" fill="#dcfce7" />
+            <rect width="62" height="84" rx="9" fill="var(--color-ok-soft)" />
             <circle cx="31" cy="27" r="13" fill="#16a34a" />
             <T x={31} y={32} anchor="middle" fill="#fff" w={800} size={14}>
               ₱

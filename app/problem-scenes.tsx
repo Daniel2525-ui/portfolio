@@ -6,12 +6,12 @@ import { useOnScreen, usePausedMotion, useReducedMotion } from "./use-motion";
 // Small moving pictures of each problem, behind the quote in the Solutions card. Decorative.
 // Motion lives in globals.css (the sc-* classes); counters and typing tick here.
 
-const A = "#c2410c";
-const AS = "#fcebe2";
-const ROCK = "#17140f";
-const INK = "#111214";
+const A = "var(--color-accent)";
+const AS = "var(--color-accent-soft)";
+const ROCK = "var(--color-rock)";
+const INK = "var(--color-ink)";
 const MUTED = "#6a6d74";
-const LINE = "#dce0e3";
+const LINE = "var(--color-edge)";
 const HAND: CSSProperties = { fontFamily: "var(--font-caveat), cursive" };
 const SHADOW = "url(#scene-shadow)";
 
@@ -182,7 +182,7 @@ function Dashboard() {
         ))}
         {[162, 262].map((x, i) => (
           <g key={x} className="sc-blink" style={delay(i * 0.5)}>
-            <rect x={x} y="170" width="36" height="80" rx="6" fill="none" stroke="#cdd2d6" strokeWidth="2" strokeDasharray="5 5" />
+            <rect x={x} y="170" width="36" height="80" rx="6" fill="none" stroke="var(--color-strata)" strokeWidth="2" strokeDasharray="5 5" />
             <T x={x + 18} y={216} anchor="middle" fill="#9ca0a6" w={800} size={20}>
               ?
             </T>
@@ -373,9 +373,9 @@ function Website({ still, moving }: { still: boolean; moving: boolean }) {
         <T x={191} y={85} anchor="middle" fill="#facc15" w={800} size={10}>
           UNDER CONSTRUCTION
         </T>
-        <rect x="46" y="108" width="110" height="84" rx="4" fill="#eef0f1" />
-        <path d="M60 178l26-30 18 20 14-12 24 22z" fill="#cdd2d6" />
-        <circle cx="130" cy="128" r="8" fill="#cdd2d6" />
+        <rect x="46" y="108" width="110" height="84" rx="4" fill="var(--color-page)" />
+        <path d="M60 178l26-30 18 20 14-12 24 22z" fill="var(--color-strata)" />
+        <circle cx="130" cy="128" r="8" fill="var(--color-strata)" />
         {[0, 1, 2].map((i) => (
           <line key={i} x1="174" y1={118 + i * 20} x2={330 - i * 36} y2={118 + i * 20} stroke={LINE} strokeWidth="6" strokeLinecap="round" />
         ))}
@@ -383,7 +383,7 @@ function Website({ still, moving }: { still: boolean; moving: boolean }) {
           © 2014
         </T>
         <circle className="sc-spin" cx="200" cy="232" r="14" fill="none" stroke={A} strokeWidth="4" strokeDasharray="60 30" strokeLinecap="round" />
-        <rect x="46" y="262" width="290" height="8" rx="4" fill="#eef0f1" />
+        <rect x="46" y="262" width="290" height="8" rx="4" fill="var(--color-page)" />
         <rect className="sc-stutter" x="46" y="262" width="290" height="8" rx="4" fill={A} />
       </g>
       <g className="sc-bob">
@@ -417,7 +417,7 @@ type Art = (p: { tick: number; still: boolean; moving: boolean }) => ReactNode;
 /** Per problem: the card's colour wash, its corner glow, the label colour and the drawing. Keyed by Problem.screen. */
 export const SCENES: Record<string, { tint: string; glow: string; tag: string; Art: Art }> = {
   Bookings: { tint: "#fde3d3", glow: "#f9b98f", tag: A, Art: Bookings },
-  Payments: { tint: "#dff3e4", glow: "#9fdcb0", tag: "#166534", Art: Payments },
+  Payments: { tint: "#dff3e4", glow: "#9fdcb0", tag: "var(--color-ok)", Art: Payments },
   Dashboard: { tint: "#fdf0c4", glow: "#f6d36b", tag: "#7a5c0c", Art: Dashboard },
   Inventory: { tint: "#f6e4cc", glow: "#e8b87a", tag: "#8a5a1c", Art: Inventory },
   Automations: { tint: "#ece6fb", glow: "#c3b2f2", tag: "#5b3fb0", Art: Automations },

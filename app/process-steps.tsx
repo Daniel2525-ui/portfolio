@@ -51,10 +51,10 @@ const SCENES: { tint: string; art: ReactNode }[] = [
       <>
         <Box x={22} y={16} w={246} h={230} r={16} lift />
         {[0, 1, 2].map((i) => (
-          <circle key={i} cx={40 + i * 12} cy="34" r="4" fill="#cdd2d6" />
+          <circle key={i} cx={40 + i * 12} cy="34" r="4" fill="var(--color-strata)" />
         ))}
-        <Box x={178} y={24} w={76} h={20} r={10} fill="#fcebe2" />
-        <T x={216} y={38} size={11} w={800} fill="#8a3410" anchor="middle">
+        <Box x={178} y={24} w={76} h={20} r={10} fill="var(--color-accent-soft)" />
+        <T x={216} y={38} size={11} w={800} fill="var(--color-accent-deep)" anchor="middle">
           Draft 2
         </T>
         <g className="lv-build">
@@ -89,7 +89,7 @@ const SCENES: { tint: string; art: ReactNode }[] = [
         <T x={119} y={51} size={14} w={800}>
           Live
         </T>
-        <Box x={96} y={64} w={98} h={46} r={9} fill="#166534" />
+        <Box x={96} y={64} w={98} h={46} r={9} fill="var(--color-ok)" />
         <T x={145} y={92} size={12} w={800} fill="#fff" anchor="middle">
           Your business
         </T>
