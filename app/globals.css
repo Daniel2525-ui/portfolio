@@ -420,6 +420,31 @@ h3 {
   .fx-spin { animation: sc-spin 0.8s linear infinite; }
 }
 
+/* Scenes in Work, How it works, Questions and Contact. Without motion, the finished state shows. */
+.lv-strike { stroke-dasharray: 120; }
+@keyframes lv-enter { from { opacity: 0; transform: translateY(24px); } }
+@keyframes lv-grow { from { transform: scaleX(0); } }
+@keyframes lv-pick { 0%, 35% { background: #f4f1ec; color: var(--color-muted); box-shadow: none; transform: none; } 45% { transform: scale(1.18); } 52% { transform: none; } }
+@keyframes lv-late { 0%, 50% { opacity: 0; transform: translateY(8px); } 62% { opacity: 1; transform: none; } }
+@keyframes lv-window { 0%, 8%, 96%, 100% { fill: #4a3a2b; } 14%, 88% { fill: #ffd98a; } }
+@keyframes lv-build { 0% { opacity: 0; transform: translateY(-34px); } 9%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes lv-strike { 0%, 20% { stroke-dashoffset: 120; } 36%, 100% { stroke-dashoffset: 0; } }
+@keyframes lv-scan { to { transform: translateY(92px); } }
+@keyframes lv-plane { 0% { opacity: 0; transform: scale(0.3); } 18% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(560px, -330px) rotate(-14deg) scale(0.7); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lv-enter { animation: lv-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .lv-grow { transform-origin: left; animation: lv-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .lv-turn { transform-origin: left; animation: lv-grow 3.6s linear both; }
+  .lv-pick { animation: lv-pick 3.6s both; }
+  .lv-late { animation: lv-late 3.6s both; }
+  .lv-window { animation: lv-window 9s infinite both; }
+  .lv-build { animation: lv-build 7s cubic-bezier(0.16, 1, 0.3, 1) infinite both; }
+  .lv-strike { animation: lv-strike 5s ease-in-out infinite; }
+  .lv-scan { animation: lv-scan 2.6s ease-in-out infinite alternate; }
+  .lv-plane { animation: lv-plane 1.5s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both; }
+}
+
 /* Visitor pressed "Pause animation": freeze everything inside. */
 .motion-paused,
 .motion-paused * {

@@ -145,14 +145,14 @@ const SCREENS: Record<string, { top: string; Body: Screen }> = {
   Inventory: {
     top: "Inventory",
     Body: ({ example, step }) => {
-      // A cup sells every 0.8 s until 3 are left; then the bar turns orange.
-      const cups = Math.max(3, 8 - Math.floor(step / 8));
-      const fill = [cups * 5, 18, 76];
+      // An egg tart sells every 0.8 s until 3 are left; then the bar turns orange.
+      const tarts = Math.max(3, 8 - Math.floor(step / 8));
+      const fill = [tarts * 5, 18, 76];
       return (
         <>
           {example.map(([label, status], i) => {
-            const low = i === 0 ? cups <= 3 : status === "Low";
-            const word = i === 0 ? `${cups} left` : status;
+            const low = i === 0 ? tarts <= 3 : status === "Low";
+            const word = i === 0 ? `${tarts} left` : status;
             return (
               <div key={label} className="border-b border-page py-2 last:border-0">
                 <div className="flex items-center justify-between gap-3 text-[15px] font-semibold">
@@ -216,7 +216,7 @@ const SCREENS: Record<string, { top: string; Body: Screen }> = {
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            corn cups near me
+            egg tarts near me
           </div>
           <div className="fx-hit mt-2.5 rounded-[10px] border-[1.5px] border-[#22c55e] bg-card px-3 py-2.5">
             <div className="text-[11px] font-bold text-ok">yourbusiness.com</div>

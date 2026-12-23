@@ -15,21 +15,45 @@ import {
   toast,
 } from "@heroui/react";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
+import { EMPTY_NOTE, NotePreview } from "./note-preview";
 import { sendInquiry } from "./send-inquiry";
 
 const KINDS = ["Food", "Lodging & events", "Retail", "Booking", "Other"];
 
 // Sends straight to my inbox through Resend (see send-inquiry.ts).
-export function ContactForm({ email }: { email: string }) {
+// `children` is the intro beside the form. The preview sits under the intro, or under the form when stacked.
+export function ContactForm({ email, children }: { email: string; children: ReactNode }) {
   const [sending, startSending] = useTransition();
   const [kind, setKind] = useState(KINDS[0]);
+  const [kindPicked, setKindPicked] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [note, setNote] = useState(EMPTY_NOTE);
+  const [sentBy, setSentBy] = useState<string | null>(null);
+
+  const pickKind = (k: string) => {
+    setKind(k);
+    setKindPicked(true);
+    setSentBy(null);
+  };
 
   return (
-    <>
+    <div
+      className="relative grid gap-10 @2xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @2xl:grid-rows-[auto_1fr] @2xl:gap-y-8"
+      // On the wrapper because HeroUI's Form has no onInput prop.
+      onInput={(e) => {
+        const form = (e.target as HTMLInputElement).form;
+        if (!form) return;
+        const data = new FormData(form);
+        const get = (key: string) => String(data.get(key) ?? "");
+        setNote({ name: get("name"), business: get("business"), task: get("task"), reach: get("email") || get("phone") });
+        setSentBy(null);
+      }}
+    >
       <Toast.Provider placement="top end" />
+      {children}
       <Form
-        className="relative flex flex-col gap-5 rounded-2xl bg-card p-5 text-ink shadow-[0_20px_40px_-28px_rgba(20,20,20,0.6)] sm:p-8"
+        className="@container relative @2xl:col-start-2 @2xl:row-span-2 @2xl:row-start-1 flex flex-col gap-5 rounded-2xl bg-card p-5 text-ink shadow-[0_20px_40px_-28px_rgba(20,20,20,0.6)] sm:p-8"
         onSubmit={(e) => {
           e.preventDefault();
           const form = e.currentTarget;
@@ -39,6 +63,10 @@ export function ContactForm({ email }: { email: string }) {
             if (result.ok) {
               form.reset();
               setKind(KINDS[0]);
+              setKindPicked(false);
+              setPhone("");
+              setNote(EMPTY_NOTE);
+              setSentBy(String(data.get("name")).trim());
               toast.success("Message sent", { description: "Thank you! I’ll reply within one working day." });
             } else {
               toast.danger(result.error, { description: `Please try again, or email me at ${email}.` });
@@ -48,13 +76,20 @@ export function ContactForm({ email }: { email: string }) {
       >
         {/* Bot trap: hidden from people and screen readers; bots that fill every field get ignored. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-        <TextField isRequired name="business">
-          <Label>Business name</Label>
-          <Input placeholder="e.g. Lola’s Bakeshop" />
-          <FieldError />
-        </TextField>
+        <div className="grid gap-5 @md:grid-cols-2">
+          <TextField isRequired name="name" autoComplete="name">
+            <Label>Your name</Label>
+            <Input placeholder="e.g. Maria Santos" />
+            <FieldError />
+          </TextField>
+          <TextField isRequired name="business" autoComplete="organization">
+            <Label>Business name</Label>
+            <Input placeholder="e.g. Lola’s Bakeshop" />
+            <FieldError />
+          </TextField>
+        </div>
 
-        <RadioGroup name="kind" value={kind} onChange={setKind} orientation="horizontal" className="flex flex-col gap-2">
+        <RadioGroup name="kind" value={kind} onChange={pickKind} orientation="horizontal" className="flex flex-col gap-2">
           <Label>What kind of business?</Label>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {KINDS.map((k) => (
@@ -84,16 +119,29 @@ export function ContactForm({ email }: { email: string }) {
           <Description>A sentence is enough.</Description>
         </TextField>
 
-        <TextField isRequired name="contact">
-          <Label>Your email or phone number</Label>
-          <Input />
-          <FieldError />
-        </TextField>
+        <div role="group" aria-label="How to reach you" aria-describedby="reach-hint" className="flex flex-col gap-2">
+          <div className="grid gap-5 @md:grid-cols-2">
+            {/* Email is required only while there is no phone number. */}
+            <TextField isRequired={!phone.trim()} name="email" type="email" autoComplete="email">
+              <Label>Email</Label>
+              <Input />
+              <FieldError />
+            </TextField>
+            <TextField name="phone" type="tel" autoComplete="tel" value={phone} onChange={setPhone}>
+              <Label>Phone number</Label>
+              <Input />
+            </TextField>
+          </div>
+          <p id="reach-hint" className="text-xs text-muted">
+            Fill in at least one, so I can reply.
+          </p>
+        </div>
 
         <Button type="submit" isDisabled={sending} className="h-12 self-start rounded-xl px-6 text-base font-bold">
           {sending ? "Sending…" : "Send"}
         </Button>
       </Form>
-    </>
+      <NotePreview note={note} kind={kindPicked ? kind : null} sentBy={sentBy} className="@2xl:col-start-1 @2xl:row-start-2" />
+    </div>
   );
 }

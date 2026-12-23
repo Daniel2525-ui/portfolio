@@ -1,12 +1,45 @@
 "use client";
 
 import { Accordion } from "@heroui/react";
+import { useState, type ReactNode } from "react";
+import { FaqScene, type FaqSceneName } from "./faq-scenes";
 
 // HeroUI Accordion: keyboard support, screen-reader states and the smooth open/close come with it.
-// One answer open at a time, the first open on arrival.
-export function Faq({ faqs }: { faqs: { q: string; a: string; icon: string }[] }) {
+// One answer open at a time, the first open on arrival. The dark card beside the list draws the open answer;
+// when stacked, the drawing sits inside the answer instead.
+export function Faq({
+  faqs,
+  intro,
+  ask,
+}: {
+  faqs: { q: string; a: string; icon: string; scene: FaqSceneName }[];
+  intro: ReactNode;
+  ask: ReactNode;
+}) {
+  const [open, setOpen] = useState<string | null>(faqs[0].q);
+  // Closing an answer keeps its drawing up, so the card never goes blank.
+  const [drawn, setDrawn] = useState(faqs[0].scene);
+
   return (
-    <Accordion hideSeparator defaultExpandedKeys={[faqs[0].q]} className="flex flex-col gap-3">
+    <div className="grid gap-8 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
+    <div className="flex flex-col items-start gap-4 @2xl:sticky @2xl:top-12 @2xl:self-start">
+      {intro}
+      <div className="mt-2 w-full overflow-hidden rounded-[20px] bg-rock text-rock-text">
+        <FaqScene name={drawn} className="hidden @2xl:block" />
+        {ask}
+      </div>
+    </div>
+    <Accordion
+      hideSeparator
+      expandedKeys={open ? [open] : []}
+      onExpandedChange={(keys) => {
+        const next = [...keys].map(String)[0] ?? null;
+        setOpen(next);
+        const faq = faqs.find((f) => f.q === next);
+        if (faq) setDrawn(faq.scene);
+      }}
+      className="flex flex-col gap-3 self-start"
+    >
       {faqs.map((f) => (
         <Accordion.Item
           key={f.q}
@@ -43,10 +76,14 @@ export function Faq({ faqs }: { faqs: { q: string; a: string; icon: string }[] }
             </Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body className="px-0 pb-5 pr-2 pt-0 text-[15px] leading-relaxed text-muted sm:pl-14">{f.a}</Accordion.Body>
+            <Accordion.Body className="px-0 pb-5 pr-2 pt-0 text-[15px] leading-relaxed text-muted sm:pl-14">
+              {f.a}
+              {open === f.q && <FaqScene name={f.scene} className="mt-4 max-w-[420px] rounded-2xl bg-rock @2xl:hidden" />}
+            </Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
       ))}
     </Accordion>
+    </div>
   );
 }

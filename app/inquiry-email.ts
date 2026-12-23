@@ -3,7 +3,8 @@
 
 export const LOGO_CID = "wisdom-builds-logo";
 
-export type Inquiry = { business: string; kind: string; task: string; contact: string; isEmail: boolean };
+// `email` or `phone` may be empty, never both (checked in send-inquiry.ts).
+export type Inquiry = { name: string; business: string; kind: string; task: string; email: string; phone: string };
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -21,13 +22,9 @@ export function inquiryEmail(q: Inquiry) {
   const task = q.task || "Not filled in";
   // The grey line Gmail shows beside the subject in the inbox list.
   const preview = `${q.kind} · ${q.task || "No details given"}`.slice(0, 140);
-  const phone = q.contact.replace(/[^\d+]/g, "");
-  // A button only when there is something to press it for: an email address or a phone number.
-  const reply = q.isEmail
-    ? { href: `mailto:${q.contact}`, label: `Reply to ${q.contact}` }
-    : phone.length >= 7
-      ? { href: `tel:${phone}`, label: `Call ${q.contact}` }
-      : null;
+  const reply = q.email
+    ? { href: `mailto:${q.email}`, label: `Reply to ${q.email}` }
+    : { href: `tel:${q.phone.replace(/[^\d+]/g, "")}`, label: `Call ${q.phone}` };
 
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>New inquiry</title></head>
@@ -49,18 +46,16 @@ export function inquiryEmail(q: Inquiry) {
       <h1 style="margin:8px 0 6px;font:800 26px/1.2 ${FONT};color:#111214;">${esc(q.business)}</h1>
       <div style="font:400 15px/1.5 ${FONT};color:#55585f;">${esc(q.kind)}</div>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1px solid #eef0f1;">
+        ${row("Name", q.name)}
         ${row("What takes up most of their time", task)}
-        ${row("How to reach them", q.contact, true)}
+        ${row("Email", q.email || "Not given")}
+        ${row("Phone number", q.phone || "Not given", true)}
       </table>
-      ${
-        reply
-          ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;"><tr>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:24px;"><tr>
         <td style="background:#c2410c;border-radius:10px;">
           <a href="${esc(reply.href)}" style="display:inline-block;padding:13px 22px;font:700 15px/1 ${FONT};color:#ffffff;text-decoration:none;">${esc(reply.label)}</a>
         </td>
-      </tr></table>`
-          : ""
-      }
+      </tr></table>
     </td></tr>
     <tr><td align="center" style="padding:18px 8px 0;font:400 12px/1.5 ${FONT};color:#6a6d74;">
       Sent from the contact form on your Wisdom Builds portfolio.
@@ -73,10 +68,12 @@ export function inquiryEmail(q: Inquiry) {
   const text = [
     `New inquiry from your website`,
     ``,
+    `Name: ${q.name}`,
     `Business name: ${q.business}`,
     `Kind of business: ${q.kind}`,
     `What takes up most of their time: ${task}`,
-    `How to reach them: ${q.contact}`,
+    `Email: ${q.email || "Not given"}`,
+    `Phone number: ${q.phone || "Not given"}`,
   ].join("\n");
 
   return { html, text };

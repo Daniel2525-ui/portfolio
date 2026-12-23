@@ -252,7 +252,7 @@ function Inventory({ tick }: { tick: number }) {
       <g filter={SHADOW}>
         <rect x="40" y="24" width="210" height="48" rx="14" fill="#fff" />
         <T x={58} y={54} w={700} size={14}>
-          Sweet corn cups
+          Egg tarts
         </T>
         <T x={232} y={54} anchor="end" w={800} size={16} fill={A}>
           {cycle(8, 0, tick)}
@@ -327,7 +327,7 @@ function Automations({ tick }: { tick: number }) {
   );
 }
 
-const QUERY = "corn cups near me";
+const QUERY = "egg tarts near me";
 
 /** Types `text` at a person's pace: 60–160 ms a key, a beat longer at spaces, then holds and starts over. */
 function useTyped(text: string, moving: boolean) {

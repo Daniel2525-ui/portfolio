@@ -8,8 +8,11 @@ import { ProblemPicker } from "./problem-picker";
 import { ProcessSteps } from "./process-steps";
 import { Headline, MagneticLink, ScrollScale } from "./motion-bits";
 import { BeforeAfter } from "./before-after";
+import { AttendanceScene, HouseScene, PosScene } from "./built-scenes";
 import { Faq } from "./faq";
+import type { FaqSceneName } from "./faq-scenes";
 import { CONTACT_EMAIL } from "./contact-email";
+import { wash, washCard } from "./scene-styles";
 
 const GITHUB_URL = "https://github.com/Daniel2525-ui";
 
@@ -44,9 +47,11 @@ const PROJECTS = [
     alt: "Domicilio de Villanueva home page",
     before:
       "Guests had to message to ask which dates were free, then send payment screenshots in chat. Staff kept track of requests, payments and walk-ins across conversations.",
-    now: "Guests check the calendar and send payment proof online, and their dates are held while staff confirm. Staff handle every request, payment and monthly report from one inbox.",
+    now: "Guests see which rooms and event spaces are free, book online and upload their payment screenshot. Their dates are held while they pay. Staff check payments, add walk-ins and see every space on one calendar.",
     result: "",
-    features: ["Availability calendar", "Payment upload", "Staff inbox", "Monthly reports"],
+    pains: ["Dates asked by message", "Payments sent as screenshots", "Requests spread across chats"],
+    // Each feature needs a sample screen with the same name in app/work-screens.tsx.
+    features: ["Online booking", "Payment upload", "Staff inbox", "Calendar of all spaces", "Automatic emails", "Guest reviews"],
   },
 ];
 
@@ -91,9 +96,9 @@ const PROBLEMS: { problem: string; fix: string; icon: string; screen: string; ex
     screen: "Inventory",
     icon: "M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10",
     example: [
-      ["Sweet corn cups", "8 left"],
+      ["Egg tarts", "8 left"],
       ["Butter", "Low"],
-      ["Cheese powder", "OK"],
+      ["Cookie boxes", "OK"],
     ],
   },
   {
@@ -127,11 +132,15 @@ const MORE_WORK = [
   {
     name: "Sweet Niblets POS",
     Logo: SweetNibletsLogo,
-    what: "Point of sale and inventory for a food business. Stock is deducted automatically with every sale, and daily reports are ready at closing.",
+    Scene: PosScene,
+    tint: "#c9ecee",
+    what: "Point of sale and inventory for a shop that sells egg tarts, donuts and cookies. Each sale works out the change and deducts the stock it uses, boxes included. Low stock is flagged, and the daily report shows revenue and the top seller.",
   },
   {
     name: "CITEC UDays attendance",
     Logo: UDaysLogo,
+    Scene: AttendanceScene,
+    tint: "#e0d6fa",
     url: "https://citec-u-days-attendance-system.vercel.app",
     what: "QR check-in for university event days. Officers scan students in, and organizers watch attendance update live.",
   },
@@ -162,36 +171,40 @@ const STUDYING = [SCHOOL && `at ${SCHOOL}`, EXPECTED_GRADUATION && `(class of ${
   .filter(Boolean)
   .join(" ");
 
-const FAQS = [
+const FAQS: { q: string; icon: string; a: string; scene: FaqSceneName }[] = [
   {
     q: "Who will I be working with?",
+    scene: "person",
     icon: "M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21a8 8 0 0 1 16 0",
     a: `Me, Erle Daniel Sudario. I'm an Information Technology student${STUDYING ? ` ${STUDYING}` : ""}, and I build every project myself, so you always talk to the person doing the work.`,
   },
   {
     q: "Do I need to know anything technical?",
+    scene: "plain",
     icon: "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z",
     a: "No. You tell me how your business works, and I handle the technical side and explain things in plain language.",
   },
   {
     q: "How much does it cost?",
+    scene: "price",
     icon: "M7 21V3h6a5 5 0 0 1 0 10H7M4 7h16M4 10h16",
     a: "Every business is different, so I give you a price after a short conversation about what you need.",
   },
   {
     q: "Do I own the website or system?",
+    scene: "own",
     icon: "M11 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11.8 11.8L4 19.6V21h3v-2h2v-2h2l1.6-1.6",
     a: "It is built for your business and runs under your name. We agree on hosting and handover before work starts.",
   },
   {
     q: "What happens after launch?",
+    scene: "after",
     icon: "M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M14.8 9.2l4.3-4.3M4.9 19.1l4.3-4.3",
     a: "Your team is shown how to use it, and I stay on for fixes and changes as your business grows.",
   },
 ];
 
 const sectionHeading = "font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-[36px]";
-const panel = "rounded-2xl border border-edge bg-card";
 const HEADLINE = ["Software", "that", "gives", "you", "your", "time", "back."];
 
 // The rock-layer motif (a solid foundation): wavy rock layers, the lowest one in the accent color.
@@ -276,7 +289,7 @@ export default function Home() {
       </header>
 
 
-      <main className="mx-auto flex w-full min-w-0 overflow-x-clip max-w-[1000px] flex-1 flex-col gap-24 px-5 pb-12 pt-10 sm:px-8 sm:py-16 lg:px-14 lg:py-24">
+      <main className="@container mx-auto flex w-full min-w-0 overflow-x-clip max-w-[1000px] flex-1 flex-col gap-24 px-5 pb-12 pt-10 sm:px-8 sm:py-16 lg:px-14 lg:py-24">
         <section id="about" aria-label="About" className="flex scroll-mt-24 flex-col gap-10">
           <div className="grid items-center gap-12 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <div className="flex flex-col gap-6">
@@ -372,38 +385,33 @@ export default function Home() {
                 />
               </div>
               </ScrollScale>
-              <BeforeAfter before={p.before} now={p.now} />
+              <BeforeAfter before={p.before} now={p.now} pains={p.pains} features={p.features} />
               {p.result && <p className="font-semibold text-rock-accent">{p.result}</p>}
-              <ul className="flex flex-wrap gap-1.5">
-                {p.features.map((f) => (
-                  <li key={f} className="rounded-full bg-rock-raised px-3 py-1 text-xs font-semibold">
-                    {f}
-                  </li>
-                ))}
-              </ul>
             </div>
           ))}
 
           <div className="reveal flex flex-col gap-5">
             <h3 className="font-display text-[22px] font-bold">Also built</h3>
-            <ul className="grid gap-3 md:grid-cols-2">
+            <ul className="grid gap-4 @2xl:grid-cols-2">
               {MORE_WORK.map((w) => (
-                <li key={w.name} className={`${panel} lift flex flex-col gap-3 p-5`}>
-                  <w.Logo />
-                  {w.url ? (
-                    <a
-                      href={w.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="self-start font-bold hover:text-accent-ink"
-                    >
-                      {w.name} <span aria-hidden="true">↗</span>
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <span className="font-bold">{w.name}</span>
-                  )}
-                  <p className="text-[15px] leading-relaxed text-muted">{w.what}</p>
+                <li key={w.name} className={`${washCard} lift flex flex-col`} style={wash(w.tint)}>
+                  <div className="flex flex-col gap-3 px-6 pt-6">
+                    <div className="flex items-center gap-3">
+                      <w.Logo />
+                      {w.url ? (
+                        <a href={w.url} target="_blank" rel="noopener noreferrer" className="font-bold hover:text-accent-ink">
+                          {w.name} <span aria-hidden="true">↗</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <span className="font-bold">{w.name}</span>
+                      )}
+                    </div>
+                    <p className="text-[15px] leading-relaxed text-muted">{w.what}</p>
+                  </div>
+                  <div className="mx-auto mt-auto w-full max-w-[480px]">
+                    <w.Scene />
+                  </div>
                 </li>
               ))}
             </ul>
@@ -413,18 +421,21 @@ export default function Home() {
         {TESTIMONIALS.length > 0 && (
           <section id="testimonials" aria-label="What clients say" className="reveal flex scroll-mt-24 flex-col gap-6">
             {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="flex flex-col gap-4 border-l-4 border-accent pl-6 sm:pl-8">
-                {t.sample && (
-                  <span className="self-start rounded-full border border-dashed border-accent-ink px-2.5 py-0.5 text-xs font-semibold text-accent-ink">
-                    Sample review — replace before publishing
-                  </span>
-                )}
-                <blockquote className="font-display text-2xl font-bold leading-[1.25] tracking-[-0.02em] text-ink sm:text-[30px]">
-                  “{t.quote}”
-                </blockquote>
-                <figcaption className="text-[15px] text-muted">
-                  <span className="font-semibold text-ink">{t.name}</span>, {t.role}
-                </figcaption>
+              <figure key={t.name} className={`${washCard} grid items-end @2xl:grid-cols-[1.35fr_1fr]`} style={wash("#fbd9b5")}>
+                <div className="flex flex-col gap-4 self-center p-6 pb-0 sm:p-9">
+                  {t.sample && (
+                    <span className="self-start rounded-full border border-dashed border-accent-ink px-2.5 py-0.5 text-xs font-semibold text-accent-ink">
+                      Sample review — replace before publishing
+                    </span>
+                  )}
+                  <blockquote className="font-display text-2xl font-bold leading-[1.27] tracking-[-0.02em] text-ink sm:text-[25px]">
+                    “{t.quote}”
+                  </blockquote>
+                  <figcaption className="text-[15px] text-muted">
+                    <span className="font-semibold text-ink">{t.name}</span>, {t.role}
+                  </figcaption>
+                </div>
+                <HouseScene className="mx-auto w-full max-w-[360px]" />
               </figure>
             ))}
           </section>
@@ -437,66 +448,68 @@ export default function Home() {
 
         <section
           id="faq"
-          className="reveal grid scroll-mt-24 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-12"
+          className="reveal scroll-mt-24"
         >
-          <div className="flex flex-col items-start gap-4 lg:sticky lg:top-12 lg:self-start">
-            <h2 className={sectionHeading}>Questions owners ask</h2>
-            <p className="max-w-[40ch] text-[17px] leading-relaxed text-muted">
-              Plain answers to what business owners usually ask before we start.
-            </p>
-            {/* For anything the list doesn't cover. */}
-            <div className="mt-2 flex w-full max-w-[360px] items-center gap-3.5 rounded-2xl bg-rock p-4 text-rock-text">
-              <BrandMark className="size-12 shrink-0" />
-              <div className="flex flex-col">
+          <Faq
+            faqs={FAQS}
+            intro={
+              <>
+                <h2 className={sectionHeading}>Questions owners ask</h2>
+                <p className="max-w-[40ch] text-[17px] leading-relaxed text-muted">
+                  Plain answers to what business owners usually ask before we start.
+                </p>
+              </>
+            }
+            // For anything the list doesn't cover.
+            ask={
+              <div className="flex flex-col px-6 py-5">
                 <p className="font-semibold text-white">Still wondering about something?</p>
                 <a
                   href={INQUIRY_HREF}
-                  className="inline-flex min-h-9 items-center text-sm font-bold text-rock-accent hover:text-white"
+                  className="inline-flex min-h-11 items-center self-start text-[15px] font-bold text-rock-accent hover:text-white"
                 >
                   Ask me directly →
                 </a>
               </div>
-            </div>
-          </div>
-
-          <Faq faqs={FAQS} />
+            }
+          />
         </section>
 
         <section
           id="contact"
-          className="on-accent reveal relative grid scroll-mt-24 items-center gap-10 overflow-hidden rounded-3xl bg-accent px-5 pb-28 pt-12 text-white sm:px-12 sm:pt-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+          className="on-accent reveal @container relative scroll-mt-24 overflow-hidden rounded-3xl bg-accent px-5 pb-28 pt-12 text-white sm:px-12 sm:pt-14"
         >
           <Strata className="absolute inset-x-0 bottom-0 h-24" layers={["#ffffff2e", "#ffffff42"]} base="#17140f" />
-          <div className="relative flex flex-col items-start gap-4">
-            <h2 className="relative font-display text-[34px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[44px]">
-              What’s taking up most of your time?
-            </h2>
-            <p className="relative max-w-xl text-lg text-[#fff1e8]">
-              Tell me about it in a few lines, and I’ll reply with a simple way software could handle it. No commitment.
-            </p>
-            <p className="relative text-[15px] text-[#fff1e8]">
-              Or email{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-white">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-            {(PHONE || MESSENGER_URL) && (
-              <p className="relative flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-[#fff1e8]">
-                {PHONE && (
-                  <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="underline underline-offset-4 hover:text-white">
-                    Call {PHONE}
-                  </a>
-                )}
-                {MESSENGER_URL && (
-                  <a href={MESSENGER_URL} className="underline underline-offset-4 hover:text-white">
-                    Message on Messenger
-                  </a>
-                )}
+          <ContactForm email={CONTACT_EMAIL}>
+            <div className="relative flex flex-col items-start gap-4">
+              <h2 className="relative font-display text-[34px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[44px]">
+                What’s taking up most of your time?
+              </h2>
+              <p className="relative max-w-xl text-lg text-[#fff1e8]">
+                Tell me about it in a few lines, and I’ll reply with a simple way software could handle it. No commitment.
               </p>
-            )}
-          </div>
-
-          <ContactForm email={CONTACT_EMAIL} />
+              <p className="relative text-[15px] text-[#fff1e8]">
+                Or email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4 hover:text-white">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+              {(PHONE || MESSENGER_URL) && (
+                <p className="relative flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-[#fff1e8]">
+                  {PHONE && (
+                    <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="underline underline-offset-4 hover:text-white">
+                      Call {PHONE}
+                    </a>
+                  )}
+                  {MESSENGER_URL && (
+                    <a href={MESSENGER_URL} className="underline underline-offset-4 hover:text-white">
+                      Message on Messenger
+                    </a>
+                  )}
+                </p>
+              )}
+            </div>
+          </ContactForm>
         </section>
 
         <footer className="flex flex-col gap-8 border-t border-edge pt-10 text-sm text-muted sm:gap-10 sm:pt-12">
