@@ -40,7 +40,6 @@
   --color-accent-ink: #b9400f;
   --color-accent-deep: #8a3410;
   --color-accent-soft: #fcebe2;
-  --color-grain: #b9c0c6;
   --color-alert: #dc2626;
   --color-ok: #166534;
   --color-ok-soft: #dcfce7;
@@ -156,179 +155,109 @@ h3 {
   }
 }
 
-/* Hero "chaos → calm": messages are typed in, the chat dims, the organized screen settles in front.
-   Delays (and the typing durations) are set inline by app/chaos-to-calm.tsx. With motion reduced, only the finished picture shows. */
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
+/* Hero "Try it": a booking travels from the customer's phone to the owner's (app/try-it.tsx). */
+.tryit {
+  container-type: inline-size;
+  .stage { --out: cubic-bezier(.16,1,.3,1); position: relative; margin-top: 34px; height: 600px; perspective: 1300px; --rx: 0; --ry: 0; }
+  .back { position: absolute; left: 34px; right: -30px; top: 58px; bottom: 44px; border-radius: 40px; overflow: hidden; background: linear-gradient(178deg,#fde3c8 0%,#f8b384 46%,#e0703a 100%); box-shadow: 0 40px 70px -46px rgb(20 20 20/.5); }
+  .back svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph { position: absolute; width: 212px; height: 424px; border-radius: 42px; padding: 8px; background: linear-gradient(135deg,#6b645a,#17140f 22%,#0c0a08 74%,#5a5146); transform-style: preserve-3d; transition: transform .5s var(--out); }
+  .ph:before,.ph:after { content: ""; position: absolute; background: #2a251d; width: 3px; border-radius: 2px; }
+  .ph:before { right: -2px; top: 118px; height: 54px; }
+  .ph:after { left: -2px; top: 104px; height: 34px; box-shadow: 0 44px 0 #2a251d; }
+  .cus { left: -14px; top: 8px; z-index: 2; transform: rotateX(calc(2deg + var(--rx)*1deg)) rotateY(calc(7deg + var(--ry)*1deg)) rotateZ(-2deg); box-shadow: 0 2px 3px rgb(0 0 0/.25),0 22px 26px -14px rgb(20 20 20/.5),0 54px 60px -28px rgb(20 20 20/.6); }
+  .own { right: -16px; top: 126px; transform: rotateX(calc(2deg + var(--rx)*.6deg)) rotateY(calc(-9deg + var(--ry)*.6deg)) rotateZ(3deg); box-shadow: 0 2px 3px rgb(0 0 0/.25),0 26px 34px -16px rgb(20 20 20/.65); }
+  .scr { position: relative; height: 100%; border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; }
+  .isl { position: absolute; z-index: 6; left: 50%; top: 8px; width: 58px; height: 17px; margin-left: -29px; border-radius: 10px; background: #0c0a08; }
+  .st { position: absolute; z-index: 5; inset: 8px 18px auto; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; line-height: 17px; color: #fff; }
+  .st svg { width: 19px; }
+  .glare { position: absolute; border-radius: 42px; inset: 0; z-index: 7; pointer-events: none; background: linear-gradient(115deg,rgb(255 255 255/.17) 0 21%,transparent 21.4%); }
+  .cus .scr { background: #fff; }
+  .pic { height: 142px; flex: none; }
+  .pic svg { display: block; width: 100%; height: 100%; }
+  .form { flex: 1; display: flex; flex-direction: column; padding: 12px 13px 13px; transition: opacity .25s; }
+  .t { font: 800 20px/1.1 var(--font-bricolage); letter-spacing: -.02em; }
+  .sm { font-size: 13px; color: var(--color-muted); margin-top: 2px; }
+  .days { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 10px; }
+  .days button { height: 53px; border-radius: 14px; background: #f6f2ec; font-weight: 600; font-size: 12px; line-height: 1.1; color: var(--color-muted); transition: background .25s,color .25s,transform .35s var(--out),box-shadow .35s; }
+  .days button span { display: block; font: 800 20px/1.05 var(--font-bricolage); color: var(--color-ink); }
+  .days button:hover:not(:disabled) { background: var(--color-accent-soft); }
+  .days [aria-pressed=true] { background: var(--color-accent)!important; color: #ffe9dc; transform: translateY(-2px) scale(1.06); box-shadow: 0 10px 14px -8px rgb(20 20 20/.45); }
+  .days [aria-pressed=true] span { color: #fff; }
+  .days button:disabled { cursor: default; background: repeating-linear-gradient(135deg,#f3f1ee 0 4px,#fff 4px 8px); }
+  .days button:disabled span { color: #77716a; }
+  .book { margin-top: auto; height: 44px; border-radius: 15px; background: var(--color-rock); color: #fff; font-weight: 700; font-size: 15px; transition: background .25s,color .25s,transform .2s; }
+  .book:hover:not(:disabled) { background: var(--color-accent); }
+  .book:disabled { background: #efebe5; color: var(--color-muted); cursor: default; }
+  .done { position: absolute; inset: 0; z-index: 4; padding: 44px 16px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; background: linear-gradient(180deg,#14532d,#1c7a42); color: #fff; clip-path: circle(0 at 50% 91%); visibility: hidden; transition: clip-path .7s var(--out),visibility 0s .7s; }
+  .done.on { clip-path: circle(130% at 50% 91%); visibility: visible; transition: clip-path .7s var(--out); }
+  .done>svg { width: 62px; }
+  .done path { stroke-dasharray: 40; stroke-dashoffset: 40; }
+  .done.on path { stroke-dashoffset: 0; transition: stroke-dashoffset .45s .35s ease-out; }
+  .ticket { width: 100%; margin-top: 18px; background: #fff; color: var(--color-ink); border-radius: 18px; padding: 16px 12px 14px; transform: translateY(60px); opacity: 0; -webkit-mask: radial-gradient(circle 8px at 0 62%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 8px at 100% 62%,#0000 98%,#000) 100% 0/51% 100% no-repeat; mask: radial-gradient(circle 8px at 0 62%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 8px at 100% 62%,#0000 98%,#000) 100% 0/51% 100% no-repeat; }
+  .done.on .ticket { transform: none; opacity: 1; transition: .7s .25s var(--out); }
+  .ticket strong { display: block; min-height: 1.5em; }
+  .ticket b { min-height: 1em; display: block; white-space: nowrap; font: 800 38px/1 var(--font-bricolage); letter-spacing: -.03em; margin: 4px 0 14px; }
+  .ticket em { font-style: normal; font-size: 13px; color: var(--color-muted); display: block; border-top: 2px dashed var(--color-edge); padding-top: 12px; }
+  .again { margin-top: auto; min-height: 44px; width: 100%; border-radius: 15px; background: rgb(255 255 255/.16); font-weight: 700; font-size: 14px; }
+  .again:hover { background: rgb(255 255 255/.28); }
+  .own .scr { background: linear-gradient(180deg,#2c241a,#17140f 60%); color: #fff; padding: 42px 14px 14px 24px; }
+  .num { display: flex; align-items: flex-end; gap: 8px; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--color-rock-muted); }
+  .num b { font: 800 50px/.86 var(--font-bricolage); letter-spacing: -.04em; color: #fff; min-width: 28px; }
+  .num b.up { animation: ti-up .6s var(--out); }
+  .cal { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin: 14px 0 13px; }
+  .cal i { font-style: normal; height: 22px; border-radius: 7px; background: #383024; color: var(--color-rock-muted); font-size: 11px; font-weight: 700; display: grid; place-items: center; transition: background .4s,color .4s; }
+  .cal .f { background: #ea6a2c; color: #17140f; }
+  .cal .nw { animation: ti-cell .8s var(--out); }
+  .bk { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid #383024; font-size: 13px; font-weight: 700; line-height: 1.25; }
+  .bk>span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--color-ink); }
+  .bk small { display: block; font-size: 12px; font-weight: 600; color: var(--color-rock-muted); }
+  .bk.new { animation: ti-drop .7s var(--out) both; }
+  .zero { margin-top: auto; font-size: 12px; font-weight: 700; color: #86efac; }
+  .arrival { position: absolute; z-index: 8; right: -26px; top: 134px; width: 206px; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 18px; background: #fff; font-size: 13px; font-weight: 700; line-height: 1.25; box-shadow: 0 22px 34px -16px rgb(20 20 20/.75); opacity: 0; transform: translateY(-22px) scale(.86); transition: opacity .3s,transform .3s; pointer-events: none; }
+  .arrival svg { width: 32px; flex: none; }
+  .arrival small { display: block; font-size: 12px; font-weight: 600; color: var(--color-muted); }
+  .arrival.on { opacity: 1; transform: none; transition: opacity .25s,transform .7s cubic-bezier(.2,1.3,.4,1); }
+  .orb { position: absolute; left: 0; top: 0; z-index: 7; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px rgb(20 20 20/.4); offset-path: path("M92 408C150 520 250 420 262 214"); opacity: 0; pointer-events: none; animation: ti-orb .75s cubic-bezier(.45,0,.2,1); }
+  .lab { position: absolute; z-index: 3; font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 99px; background: #fff; box-shadow: 0 8px 14px -9px rgb(20 20 20/.7); }
+  .tip { position: absolute; left: 4px; bottom: -2px; z-index: 3; display: flex; gap: 6px; align-items: flex-end; font: 700 27px/1 var(--font-caveat); color: var(--color-accent-deep); transform: rotate(-3deg); }
+  .tip svg { width: 34px; margin-bottom: 12px; }
+  .finger { position: absolute; width: 32px; z-index: 9; left: 0; top: 0; transition: transform .85s cubic-bezier(.45,0,.15,1),opacity .3s; pointer-events: none; filter: drop-shadow(0 5px 5px rgb(0 0 0/.35)); }
+
+  /* Narrow columns: slimmer phones, so the owner's screen stays readable beside the customer's. */
+  @container (max-width: 360px) {
+    .back { left: 14px; right: -8px; }
+    .ph { width: 180px; }
+    .cus { left: -13px; }
+    .own { right: -13px; }
+    .arrival { right: -12px; width: 184px; }
+    .form { padding-inline: 9px; }
+    .own .scr { padding: 42px 10px 14px 17px; }
+    .num b { font-size: 42px; min-width: 24px; }
+    .num { gap: 6px; font-size: 12px; }
+    .cal { gap: 3px; }
+    .t { font-size: 18px; }
+    .ticket b { font-size: 33px; }
+    .orb { offset-path: path("M76 396C130 500 220 410 232 214"); }
+  }
+  /* Tighter still, the phones overlap: keep the owner's text clear of the customer's phone. */
+  @container (max-width: 340px) {
+    .own .scr { padding-left: 27px; padding-right: 8px; }
+    .cal { gap: 2px; }
+  }
+  @container (max-width: 300px) {
+    .stage { zoom: .82; }
+    .finger { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
-
-@keyframes dim {
-  to {
-    opacity: 0.8;
-    filter: saturate(0.7);
-  }
-}
-
-@keyframes settle-in {
-  from {
-    opacity: 0;
-    translate: 24px 18px;
-  }
-}
-
-/* The "typing…" dots show for the first part of a bubble's life, then give way to the text. */
-@keyframes typing {
-  0%,
-  99% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes dot-bounce {
-  50% {
-    transform: translateY(-3px);
-    opacity: 0.5;
-  }
-}
-
-/* Reveals the text left to right in one step per character, like it is being typed. */
-@keyframes type-out {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes bump {
-  0%,
-  60%,
-  100% {
-    transform: none;
-  }
-  25% {
-    transform: scale(1.2);
-  }
-}
-
-/* "New message" pop-up: appears, lingers, then drifts up and away. */
-@keyframes note {
-  0% {
-    opacity: 0;
-    transform: translateY(6px) scale(0.85);
-  }
-  15%,
-  70% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
-}
-
-/* The arrow leans toward the organized screen and back, like it is pointing. */
-@keyframes nudge {
-  0%,
-  60%,
-  100% {
-    transform: none;
-  }
-  30% {
-    transform: translate(var(--nudge-x, 9px), var(--nudge-y, 0px)) scale(1.06);
-  }
-}
-
-/* A booking row lights up when its payment lands. */
-@keyframes row-flash {
-  from {
-    background: var(--color-accent-soft);
-  }
-}
-
-/* Ticker line slides up into place; each new line covers the one before. */
-@keyframes tick-in {
-  from {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
-
-.dots,
-.note {
-  opacity: 0;
-}
-
-.chaos {
-  opacity: 0.8;
-  filter: saturate(0.7);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .msg {
-    animation: pop-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .dots {
-    animation: typing 0.25s both;
-  }
-
-  .dot {
-    animation: dot-bounce 0.25s ease-in-out both;
-  }
-
-  .typed {
-    animation: type-out 0.3s steps(var(--chars), end) both;
-  }
-
-  .bump {
-    animation-name: bump;
-    animation-timing-function: ease-out;
-    animation-fill-mode: backwards; /* one bump per message; names and delays are set inline */
-  }
-
-  .chaos {
-    opacity: 1;
-    filter: none;
-    animation: dim 0.75s ease both;
-  }
-
-  .calm {
-    animation: settle-in 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .settle {
-    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .tag {
-    animation: pop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; /* ease-out-quint */
-  }
-
-  .note {
-    animation: note 1.6s ease-out both;
-  }
-
-  .tick {
-    animation: tick-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .row-flash {
-    animation: row-flash 1.4s ease-out both;
-  }
-
-  .nudge {
-    animation: nudge 1.6s ease-in-out infinite;
-  }
-}
+@keyframes ti-up {0%{transform:translateY(16px);opacity:0;filter:blur(4px)}}
+@keyframes ti-cell {0%{transform:scale(.3)}45%{transform:scale(1.4);background:#ffd2a8}}
+@keyframes ti-drop {from{opacity:0;transform:translateY(-22px);filter:blur(4px)}}
+@keyframes ti-orb {0%{offset-distance:0%;opacity:0}15%,85%{opacity:1}100%{offset-distance:100%;opacity:0}}
 
 /* Solutions scenes (app/problem-scenes.tsx). Each SVG group turns and scales around its own box.
    Boxes sc-gone0..5 leave the shelf one after another, then all come back. With motion reduced, the scene stands still. */

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { BrandMark } from "./brand-mark";
 import { MobileSectionNav, SectionNav } from "./section-nav";
-import { ChaosToCalm } from "./chaos-to-calm";
 import { SweetNibletsLogo, UDaysLogo } from "./project-logos";
 import { ContactForm } from "./contact-form";
 import { ProblemPicker } from "./problem-picker";
@@ -13,6 +12,7 @@ import { Faq } from "./faq";
 import type { FaqSceneName } from "./faq-scenes";
 import { CONTACT_EMAIL } from "./contact-email";
 import { wash, washCard } from "./scene-styles";
+import { TryIt } from "./try-it";
 
 const GITHUB_URL = "https://github.com/Daniel2525-ui";
 
@@ -316,7 +316,7 @@ export default function Home() {
               </div>
             </div>
 
-            <ChaosToCalm />
+            <TryIt />
           </div>
 
           <div className="reveal flex flex-col gap-5 border-t border-edge pt-8">
