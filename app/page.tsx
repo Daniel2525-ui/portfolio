@@ -237,55 +237,21 @@ export default function Home() {
   return (
     <div className="flex flex-col lg:flex-row">
       <MobileSectionNav />
-      <header className="relative flex flex-col gap-6 bg-rock text-rock-text lg:sticky lg:top-0 lg:h-screen lg:w-[380px] lg:shrink-0 lg:justify-between lg:px-10 lg:py-16 xl:w-[420px] xl:px-12">
-        <div className="flex flex-col gap-5 lg:gap-8">
-          <div className="flex flex-col gap-5 lg:gap-3.5">
-            {/* Logo above the name in the sidebar; on phones it lives in the top bar instead. */}
-            <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3.5">
-              <BrandMark className="hidden size-[88px] shrink-0 lg:block" />
-              <div className="flex flex-col gap-1.5 lg:gap-3.5">
-                {/* On phones the top bar already shows the name, so the heading is kept for screen readers only. */}
-                <h1 className="sr-only font-display font-extrabold tracking-[-0.03em] text-white lg:not-sr-only lg:text-[46px] lg:leading-none">
-                  Wisdom Builds
-                </h1>
-                <p className="hidden text-[15px] font-bold text-rock-accent lg:block">By wisdom a house is built</p>
-                <p className="hidden text-lg font-medium lg:block">Software for small businesses</p>
-              </div>
-            </div>
-            {/* Sidebar only: on phones the top bar is all that shows above the content. */}
-            <div className="hidden flex-col items-start gap-3.5 lg:flex">
-              <p className="flex items-center gap-2 text-sm text-rock-muted lg:text-[15px]">
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="size-4 text-rock-accent"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
-                  <circle cx="12" cy="9.5" r="2.5" />
-                </svg>
-                Cabadbaran City, Philippines
-              </p>
-              <p className="hidden max-w-xs leading-relaxed text-rock-muted lg:block">
-                I turn ideas and messy workflows into web software that people actually use.
-              </p>
-              <p className="flex items-center gap-2 text-sm font-semibold lg:text-[15px]">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0 text-rock-accent" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
-                I reply within one working day
-              </p>
-            </div>
+      <header className="relative bg-rock text-rock-text lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[380px] lg:shrink-0 lg:flex-col lg:gap-5 lg:overflow-hidden lg:px-10 lg:pt-7 xl:w-[420px] xl:px-12 lg:[@media(min-height:801px)]:pt-11">
+        {/* The logo and facts make room for the menu and house on short screens. */}
+        <div className="relative z-10">
+          <BrandMark className="mb-4 hidden size-[68px] lg:[@media(min-height:801px)]:block" />
+          {/* On phones the top bar already shows the name, so the heading is kept for screen readers only. */}
+          <h1 className="sr-only font-display font-extrabold tracking-[-0.03em] text-white lg:not-sr-only lg:text-[42px] lg:leading-none xl:text-[46px]">
+            Wisdom Builds
+          </h1>
+          <p className="mt-2.5 hidden font-bold text-rock-accent lg:block">By wisdom a house is built</p>
+          <div className="mt-3.5 hidden gap-1 text-[15px] text-rock-muted lg:[@media(min-height:801px)]:grid">
+            <p>Cabadbaran City, Philippines</p>
+            <p className="font-semibold text-rock-text">I reply within one working day</p>
           </div>
-          <SectionNav />
         </div>
-        {/* Sits in the sidebar's bottom padding, so it never pushes the links off short screens. */}
-        <Strata className="absolute inset-x-0 bottom-2 hidden h-12 lg:block" layers={["#2e2820", "#3a3228"]} />
+        <SectionNav />
       </header>
 
 

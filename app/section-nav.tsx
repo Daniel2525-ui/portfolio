@@ -3,14 +3,15 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { BrandMark } from "./brand-mark";
+import { SidebarHouse } from "./sidebar-house";
 
 const SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "solutions", label: "Solutions" },
-  { id: "work", label: "Work" },
-  { id: "process", label: "Process" },
-  { id: "faq", label: "FAQ" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About", note: "laying the ground" },
+  { id: "solutions", label: "Solutions", note: "walls are up" },
+  { id: "work", label: "Work", note: "windows are in" },
+  { id: "process", label: "Process", note: "roof is on" },
+  { id: "faq", label: "FAQ", note: "door is hung" },
+  { id: "contact", label: "Contact", note: "lights on, come in!" },
 ];
 
 /** The section currently crossing the upper third of the screen. */
@@ -36,43 +37,47 @@ function useActiveSection() {
   return active;
 }
 
-/** Vertical list in the dark sidebar, from 1024px up. */
+/** Sidebar menu from 1024px up. Each section reached adds a part to the house below it. */
 export function SectionNav() {
   const active = useActiveSection();
+  const step = SECTIONS.findIndex((s) => s.id === active);
 
   return (
-    <nav aria-label="Sections" className="hidden flex-col lg:flex">
-      {SECTIONS.map(({ id, label }) => {
-        const current = active === id;
-        return (
-          <a
-            key={id}
-            href={`#${id}`}
-            aria-current={current ? "true" : undefined}
-            className={`group relative isolate flex items-center gap-3.5 py-2 text-sm font-bold uppercase tracking-[0.08em] transition-colors ${
-              current ? "text-white" : "text-rock-muted hover:text-white"
-            }`}
-          >
-            {/* One soft highlight that springs from link to link as the active section changes. */}
-            {current && (
-              <motion.span
-                layoutId="section-nav-pill"
-                aria-hidden="true"
-                className="absolute -inset-x-3.5 inset-y-0 -z-10 rounded-lg bg-white/5"
-                transition={{ type: "spring", stiffness: 400, damping: 32 }}
-              />
-            )}
-            <span
-              aria-hidden="true"
-              className={`inline-block transition-all ${
-                current ? "h-0.5 w-12 bg-rock-accent" : "h-px w-6 bg-[#5a5146] group-hover:w-12 group-hover:bg-white"
+    <>
+      <nav aria-label="Sections" className="relative z-10 hidden flex-col lg:flex">
+        {SECTIONS.map(({ id, label, note }, i) => {
+          const current = i === step;
+          return (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={current ? "true" : undefined}
+              className={`group flex min-h-8 items-center gap-4 text-[17px] font-bold transition-colors [@media(min-height:801px)]:min-h-9 ${
+                current ? "text-white" : "text-rock-muted hover:text-white"
               }`}
-            />
-            {label}
-          </a>
-        );
-      })}
-    </nav>
+            >
+              {/* A brick per section: laid once passed, bright while current. */}
+              <span
+                aria-hidden="true"
+                className={`h-[11px] w-[22px] shrink-0 rounded-[3px] transition duration-500 ${
+                  current ? "scale-[1.18] bg-rock-accent" : i < step ? "bg-[#a8400f]" : "bg-[#3a3228] group-hover:bg-[#5a5146]"
+                }`}
+              />
+              {label}
+              <span
+                aria-hidden="true"
+                className={`ml-auto whitespace-nowrap font-[family-name:var(--font-caveat)] text-[23px] leading-none text-rock-accent transition duration-500 ${
+                  current ? "" : "translate-x-3 opacity-0"
+                }`}
+              >
+                {note}
+              </span>
+            </a>
+          );
+        })}
+      </nav>
+      <SidebarHouse step={step} />
+    </>
   );
 }
 
