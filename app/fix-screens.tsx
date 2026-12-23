@@ -9,7 +9,7 @@ import { useOnScreen, usePausedMotion, useReducedMotion } from "./use-motion";
 
 const OK = "bg-ok-soft text-ok";
 const LOOK = "bg-accent-soft text-accent-deep";
-const pill = "rounded-full px-2.5 py-1 text-xs font-bold";
+const pill = "shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold";
 const row = "flex items-center justify-between gap-3 border-b border-page py-2.5 text-[15px] font-semibold last:border-0";
 const STEPS = 60;
 
@@ -109,9 +109,13 @@ const SCREENS: Record<string, { top: string; Body: Screen }> = {
     top: "Dashboard",
     Body: ({ example, p }) => (
       <>
-        <div className="grid grid-cols-3 gap-2 pt-2">
+        {/* The peso total gets its own row: it is too wide for a third of the card. */}
+        <div className="grid grid-cols-2 gap-2 pt-2">
           {example.map(([label, value]) => (
-            <div key={label} className="rounded-xl bg-page/70 p-2.5">
+            <div
+              key={label}
+              className="rounded-xl bg-page/70 p-2.5 first:col-span-2 first:flex first:flex-wrap first:items-center first:justify-between first:gap-x-3"
+            >
               <small className="block text-[11px] font-bold leading-tight text-muted">{label}</small>
               <strong className={big}>{Number(value) ? Math.round(Number(value) * p) : peso(48200 * p)}</strong>
             </div>

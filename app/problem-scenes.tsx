@@ -189,24 +189,25 @@ function Dashboard() {
           </g>
         ))}
       </g>
+      {/* view-box: tilt around the given point. The scene-wide fill-box would shift the notes onto each other. */}
       <g className="sc-sway">
-        <g transform="rotate(-6 420 90)" filter={SHADOW}>
-          <rect x="360" y="34" width="130" height="110" fill="#ffe873" />
-          <T x={374} y={74} hand size={24} fill="#5c4a0a">
+        <g transform="rotate(-6 420 78)" style={{ transformBox: "view-box" }} filter={SHADOW}>
+          <rect x="360" y="22" width="130" height="110" fill="#ffe873" />
+          <T x={374} y={62} hand size={24} fill="#5c4a0a">
             sales this
           </T>
-          <T x={374} y={100} hand size={24} fill="#5c4a0a">
+          <T x={374} y={88} hand size={24} fill="#5c4a0a">
             week??
           </T>
         </g>
       </g>
       <g className="sc-sway" style={delay(-2)}>
-        <g transform="rotate(5 470 210)" filter={SHADOW}>
-          <rect x="400" y="160" width="130" height="110" fill="#ffd2a8" />
-          <T x={414} y={200} hand size={24} fill="#6b3410">
+        <g transform="rotate(5 454 222)" style={{ transformBox: "view-box" }} filter={SHADOW}>
+          <rect x="384" y="168" width="130" height="110" fill="#ffd2a8" />
+          <T x={398} y={208} hand size={24} fill="#6b3410">
             ask Mia
           </T>
-          <T x={414} y={226} hand size={24} fill="#6b3410">
+          <T x={398} y={234} hand size={24} fill="#6b3410">
             for the list
           </T>
         </g>
